@@ -1,0 +1,102 @@
+# =====================================================================
+# CGMD paper profile — 论文 "Implementation Details" 的完整超参覆盖
+# =====================================================================
+# 用法：
+#   .venv/bin/python run.py --profile configs/profiles/paper.yaml \
+#       --stages data_generate fusion train dmasw eval
+#
+# 该文件通过 deep-merge 覆盖 configs/pipeline.yaml，**不修改**基础配置。
+# 每一段的数值都对应论文 Implementation Details 的原句，方便逐项核对。
+# =====================================================================
+
+run:
+  # 论文完整流程：数据生成 → 融合 → 多任务 SFT → DMASW 两阶段加权 → 评测
+  stages: [data_generate, fusion, train, dmasw, eval]
+
+dataset:
+  # 论文 Table 1 的 7 个数据集；训练集名与 eval 测试集按 <name>_test.json 对应
+  name: GSM8K
+  data_generate_source: data-generate/data/all/GSM8K.json
+
+model:
+  train_registry_model: gemma-7b-it
+  eval:
+    model_name: google/gemma-7b-it
+
+stages:
+  data_generate:
+    # 论文：DAG generation 用 Qwen3.5-4B / Llama-3.1-8B-Instruct / Mistral-7B-Instruct，
+    #       temperature 0.3, top-p 0.9
+    #       验证模型 Qwen3-1.7B, temperature 0.1
+    overrides:
+      model:
+        generator_model_names:
+          - "Qwen/Qwen3.5-4B"
+          - "meta-llama/Llama-3.1-8B-Instruct"
+          - "mistralai/Mistral-7B-Instruct-v0.3"
+        validator_model_name: "Qwen/Qwen3-1.7B"
+        generation_temperature: 0.3
+        validation_temperature: 0.1
+        top_p: 0.9
+      processing:
+        max_iterations: 6
+        validate_positive_dags: true
+
+  fusion:
+    # 论文：融合模型 Qwen3.5-9B
+    overrides:
+      model:
+        fusion_model_name: "Qwen/Qwen3.5-9B"
+        temperature: 0.3
+        top_p: 0.9
+        condition_reasoning_on_dag: true
+        verify_fused_output: true
+
+  train:
+    args:
+      model: gemma-7b-it
+      dataset: GSM8K
+      # 论文 task 2 的输入是 (q, G_fused) 元组 → multi_loss 模式
+      train_mode: multi_loss
+      # 论文：DAG / graph-guided reasoning / joint generation 权重 0.35 / 0.35 / 0.30
+      task_weights: [0.35, 0.35, 0.30]
+      no_gpu_fallback: true
+
+  dmasw:
+    # 论文：discriminator 为 Qwen3.5-4B；w_focus = 2.5 (Gemma) / 1.5 (Mistral)；
+    #       cap 25% of output length；β_KL = 0.06
+    judge:
+      model: "Qwen/Qwen3.5-4B"
+    train:
+      args:
+        num_epochs: 1
+        cap: 0.25
+    scheme_k:
+      # null → 读 train/config/models/<model>.yaml 的 scheme_k（already 2.5 / 1.5）
+      high_weight: null
+      lr: null
+      kl_weight: 0.06
+      kl_anchor: true
+
+  eval:
+    args:
+      # 论文 Table 1 全量
+      datasets:
+        - ANLI_test.json
+        - ARC_test.json
+        - CSQA_test.json
+        - Date_test.json
+        - GSM8K_test.json
+        - MATH_test.json
+        - SQA_test.json
+      max_samples: 500
+      use_lora: true
+      temperature: 0.0
+      max_tokens: 2048
+      gpu_memory_utilization: 0.5
+      max_model_len: 4096
+
+data_flow:
+  train_to_eval:
+    # DMASW stage 产出的 stage-2 adapter 由 eval 直接使用
+    prefer_dmasw: true

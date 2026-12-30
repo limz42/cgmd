@@ -1,0 +1,7 @@
+requests>=2.28.0
+pyyaml>=6.0
+vllm>=0.4.0
+transformers>=4.36.0
+xgrammar>=0.1.0
+# DAG 结构指标（eval/src/metrics/dag_metrics.py：无环校验、边级 F1）
+networkx>=3.0

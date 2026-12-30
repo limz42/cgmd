@@ -1,0 +1,4 @@
+vllm>=0.4.0
+transformers>=4.36.0
+networkx>=3.0
+pyyaml>=6.0

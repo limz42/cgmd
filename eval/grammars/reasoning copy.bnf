@@ -1,0 +1,21 @@
+root ::= reasoning_text answer_statement
+
+reasoning_text ::= text_line*
+
+text_line ::= text_char+ "\n"
+
+text_char ::= [ -~]
+
+answer_statement ::= "The answer is " number
+
+number ::= integer | decimal | negative_integer | negative_decimal
+
+integer ::= digit+
+
+decimal ::= digit+ "." digit+
+
+negative_integer ::= "-" digit+
+
+negative_decimal ::= "-" digit+ "." digit+
+
+digit ::= [0-9]

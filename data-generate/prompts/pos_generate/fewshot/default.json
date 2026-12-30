@@ -1,0 +1,14 @@
+[
+    {
+        "f_question": "A store sells apples for $2 each and oranges for $3 each. If a customer buys 5 apples and 3 oranges, how much does the customer spend in total?",
+        "f_forward_reasoning": "To find the total cost, I need to calculate the cost of apples and oranges separately, then add them together.\n- Cost of apples = 5 apples × $2/apple = $10\n- Cost of oranges = 3 oranges × $3/orange = $9\n- Total cost = $10 + $9 = $19",
+        "f_dag": "[Causes]: buying 5 apples at $2 per apple  [Effect]: total apple cost is 5 × 2 = $10\n[Causes]: buying 3 oranges at $3 per orange  [Effect]: total orange cost is 3 × 3 = $9\n[Causes]: total apple cost is $10, total orange cost is $9  [Effect]: total spending is $10 + $9 = $19",
+        "f_reasoning": "Step 1: Buying 5 apples at $2 per apple gives a total apple cost of 5 × 2 = $10.\n\nStep 2: Buying 3 oranges at $3 per orange gives a total orange cost of 3 × 3 = $9.\n\nStep 3: The total apple cost is $10 and the total orange cost is $9, therefore the total spending is $10 + $9 = $19.\n\nFinal Answer: 19"
+    },
+    {
+        "f_question": "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+        "f_forward_reasoning": "Here's how to solve the problem:\n\n* **May Sales:** Natalia sold half as many clips in May as she did in April, so she sold 48 clips / 2 = 24 clips in May.\n* **Total Sales:** To find the total number of clips sold, we add the April sales and the May sales: 48 clips + 24 clips = 72 clips.",
+        "f_dag": "[Causes]: April clips quantity is 48, May sales are half of April sales  [Effect]: May clips quantity is 48 / 2 = 24\n[Causes]: April clips quantity is 48, May clips quantity is 24  [Effect]: total clips sold is 48 + 24 = 72",
+        "f_reasoning": "Step 1: April clips quantity is 48, and May sales are half of April sales, so May clips quantity is 48 / 2 = 24.\n\nStep 2: April clips quantity is 48 and May clips quantity is 24, therefore the total clips sold is 48 + 24 = 72.\n\nFinal Answer: 72"
+    }
+]

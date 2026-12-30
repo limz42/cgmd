@@ -1,0 +1,214 @@
+# 因果图推理数据微调项目配置文件
+
+# 模型配置
+model:
+  model_name: "google/gemma-7b-it"  # 相对 MODEL_ROOT（env DDST_MODEL_ROOT）；被 model yaml 覆盖
+  # model_name: "mistralai/Mistral-7B-Instruct-v0.3"
+  # model_name: "unsloth/gemma-7b-it-bnb-4bit"
+  max_seq_length: 2048
+  padding: "longest"  # padding策略: "longest"=动态padding(按批次最长序列填充), "max_length"=固定长度padding(填充到max_seq_length)
+  load_in_4bit: true
+  dtype: "bfloat16"  # null表示自动检测，可选float16/bfloat16
+  attn_implementation: "flash_attention_2"  # 可选: "flash_attention_2", "sdpa", "eager"
+
+# LoRA配置
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: "none"
+  use_gradient_checkpointing: true
+  use_rslora: false
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+# 训练超参数
+training:
+  learning_rate: 5.0e-05
+  train_batch_size: 2
+  eval_batch_size: 1
+  seed: 42
+  gradient_accumulation_steps: 8
+  optimizer: "adamw_torch_fused"
+  optim_args: null
+  lr_scheduler_type: "cosine"
+  lr_scheduler_warmup_ratio: 0.1
+  num_epochs: 3.0
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  fp16: false
+  bf16: true
+  logging_steps: 10
+  save_steps: 100
+  eval_steps: 500
+  save_total_limit: 3
+
+# 训练模式: multi_loss（多损失函数加权训练）或 multi_task （多任务联合训练）
+# 论文 task 2 的输入是 (q, G_fused) 元组，对应 multi_loss；multi_task 只喂题目
+# 而不给图，偏离论文任务定义，仅作为消融保留。
+train_mode: "multi_loss"
+
+# 任务损失权重 λ（论文式 (8)）默认与论文 Implementation Details 一致：
+#   DAG generation 0.35 / graph-guided reasoning 0.35 / joint generation 0.30
+# 注：论文 task 2 的输入是 (q, G_fused) 元组，对应 train_mode: "multi_loss"。
+#     如需完全复现论文设置，用 configs/profiles/paper.yaml 覆盖。
+#
+# 多任务训练的任务定义（配置驱动）
+# 每个任务定义：name / task_type(损失权重索引) / weight(损失权重) / enabled
+#   user_template: user侧提示词模板路径（可按train_mode区分）
+#   model_template: model侧回复模板路径
+#   user_fields: user模板的占位符字段名（从sample顶层或positive取值）
+#   model_fields: model模板的占位符字段名
+# 字段来源：question/gold_answer 取自 sample 顶层；dag/dag_reasoning/dag_answer 取自 sample.positive
+# user_template / user_fields 支持按 train_mode 区分：
+#   {multi_loss: X, multi_task: Y} 形式会按当前 train_mode 选择，标量则两种模式通用
+# task_weights（下方）在 tasks 存在时由各任务 weight 派生，无需手动维护
+tasks:
+  - name: dag
+    task_type: 0
+    weight: 0.35                    # 论文 λ_dag
+    enabled: true                   # 多任务训练：显式学习DAG结构
+    structure_weight: true          # 方案A：对该任务启用结构 token 加权
+    user_template: "prompts/user/dag_prompt.md"
+    model_template: "prompts/model/dag_response.md"
+    user_fields: [question]
+    model_fields: [dag]             # 占位符名（与模板 {dag} 对齐）
+    model_sources: [fused_dag]      # 数据来源（teacher 改为 fused_dag）
+
+  - name: reasoning
+    task_type: 1
+    weight: 0.35                    # 论文 λ_reasoning
+    enabled: true                   # 多任务训练：显式学习推理过程
+    # 任务2按模式区分：multi_loss输入question+dag；multi_task仅输入question
+    user_template:
+      multi_loss: "prompts/user/dag_reasoning_prompt.md"
+      multi_task: "prompts/user/dag_reasoning_simple_prompt.md"
+    model_template: "prompts/model/dag_reasoning_response.md"
+    user_fields:
+      multi_loss: [question, dag]
+      multi_task: [question]
+    user_sources:
+      multi_loss: [question, fused_dag]
+      multi_task: [question]
+    model_fields: [dag_reasoning]
+    model_sources: [fused_dag_reasoning]
+
+  - name: combined
+    task_type: 2
+    weight: 0.30                    # 论文 λ_joint（对齐 eval 通道）
+    enabled: true
+    structure_weight: true          # 方案A：对该任务启用结构 token 加权
+    user_template: "prompts/user/combined_prompt.md"
+    model_template: "prompts/model/combined_response.md"
+    user_fields: [question]
+    model_fields: [dag, dag_reasoning]
+    model_sources: [fused_dag, fused_dag_reasoning]
+
+  - name: self_teacher
+    task_type: 3
+    weight: 0.0
+    enabled: false                  # 已验证失败（0/16 格式遵循），Scheme A 消融全局关闭
+    user_template: "prompts/user/self_teacher_prompt.md"
+    model_template: "prompts/model/self_teacher_response.md"
+    user_fields: [question, forward_reasoning]
+    model_fields: [dag, dag_reasoning]
+    model_sources: [fused_dag, fused_dag_reasoning]
+
+# 方案A：因果结构 token 加权损失（Structure-Weighted SFT）开关
+# A0 baseline: enabled=false（label_weights 退化为全 1.0 = 均匀 CE）
+# A1 主验证:   enabled=true （high=结构子句×2.0，mid=节标题/Step/Final Answer×1.5）
+structure_weighted_loss:
+  enabled: false
+  high_weight: 2.0
+  mid_weight: 1.5
+  cap: 0.25
+
+# 多损失函数权重（仅当上方 tasks 缺失时作为回退默认值；tasks 存在时由各任务 weight 自动派生）
+task_weights:
+  - 0.35
+  - 0.35
+  - 0.30
+
+# 数据配置
+data:
+  input_file: "data/input/final_dataset.json"
+  preview_file: "data/output/preview.json"
+  stats_file: "data/output/training_stats.json"
+  preview_sample_count: 10
+  train_test_split: 0.95
+  batch_save_size: 16
+  train_samples: 1000  # null表示使用全部训练数据，可设置具体数值限制训练样本数量
+  cache:
+    enabled: false  # 是否启用数据缓存
+    cache_dir: "data/cache"  # 缓存目录
+    force_rebuild: false  # 是否强制重新构建（忽略缓存）
+
+# 提示词配置
+prompts:
+  user:
+    dag_prompt: "prompts/user/dag_prompt.md"
+    dag_reasoning_prompt: "prompts/user/dag_reasoning_prompt.md"
+    dag_reasoning_simple_prompt: "prompts/user/dag_reasoning_simple_prompt.md"
+    combined_prompt: "prompts/user/combined_prompt.md"
+    self_teacher_prompt: "prompts/user/self_teacher_prompt.md"
+  model:
+    dag_response: "prompts/model/dag_response.md"
+    dag_reasoning_response: "prompts/model/dag_reasoning_response.md"
+    combined_response: "prompts/model/combined_response.md"
+    self_teacher_response: "prompts/model/self_teacher_response.md"
+
+# 输出配置
+output:
+  output_dir: "adapters"
+  logging_dir: "logs"
+  debug_log_dir: "logs/debug"
+
+# 断点续训配置
+resume:
+  enabled: true
+  checkpoint_dir: null  # null表示自动查找最新checkpoint
+
+# MLflow配置
+mlflow:
+  enabled: false  # disabled for self-distillation experiment (avoids MLflow server timeout)
+  tracking_uri: "http://localhost:5000"
+  experiment_name: "causal_graph_reasoning"
+  run_name: null  # null表示自动生成
+
+# 测试配置
+testing:
+  enabled: false  # 关闭训练内置auto-test（评估阶段是权威性能测试），节省时间
+  test_samples: 20  # 测试样本数量
+  test_seed: 42  # 随机种子
+  max_new_tokens: 512  # 最大生成token数
+  temperature: 0  # 温度参数
+  top_p: 0.9  # top_p参数
+  output_dir: "test_results"  # 测试结果输出目录
+  save_raw_responses: true  # 是否保存原始回复
+
+# PyTorch Profiler性能监控配置
+profiler:
+  enabled: false  # 关闭profiler（纯调试开销），提升训练吞吐
+  output_dir: "workspace/logs/profiler"  # 相对路径（profiler 在 K 流程已禁用）
+  activities:  # 监控的活动类型，可选"cpu"和"cuda"
+    - "cpu"
+    - "cuda"
+  schedule:  # 调度策略：控制何时记录性能数据
+    wait: 1  # 跳过的初始步数
+    warmup: 1  # 预热步数（不记录结果）
+    active: 3  # 活跃记录步数
+    repeat: 1  # 重复次数，1表示只记录一次
+  top_k_events: 20  # 输出耗时最长的K个事件
+  record_shapes: false  # 是否记录张量形状（会增加开销和文件大小）
+  profile_memory: false  # 是否记录内存分配信息（会增加开销和文件大小）
+  with_stack: false  # 是否记录Python调用栈（会增加开销和文件大小）
+  with_flops: false  # 是否估算FLOPs
+  export_trace: false  # 是否导出Chrome trace文件（文件很大，仅在详细调试时启用）
+  min_cpu_time_ms: 1.0  # CPU事件最小记录时间阈值（毫秒），低于此值的事件不记录
+  min_cuda_time_ms: 1.0  # CUDA事件最小记录时间阈值（毫秒），低于此值的事件不记录

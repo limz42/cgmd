@@ -1,0 +1,15 @@
+# 数据集配置: GSM8K_fused
+# 与 GSM8K 相同，但输入是**融合后**的教师目标（fused_dag / fused_dag_reasoning），
+# 对应论文式 (6) 的 D_fuse = {(q, G_fused, R_fused, a*)}。
+data:
+  input_file: "data/input/GSM8K_fused.json"
+  preview_file: "data/output/GSM8K_fused/preview.json"
+  stats_file: "data/output/GSM8K_fused/training_stats.json"
+  preview_sample_count: 10
+  train_test_split: 0.95
+  batch_save_size: 16
+  train_samples: 6000
+  cache:
+    enabled: false
+    cache_dir: "data/cache"
+    force_rebuild: false

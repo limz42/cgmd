@@ -1,0 +1,16 @@
+# 数据集配置: GSM8K_smoke
+# Smoke-test dataset for end-to-end pipeline verification.
+# Uses a separate input file so the real GSM8K.json is not clobbered.
+
+data:
+  input_file: "data/input/GSM8K_smoke.json"
+  preview_file: "data/output/GSM8K_smoke/preview.json"
+  stats_file: "data/output/GSM8K_smoke/training_stats.json"
+  preview_sample_count: 10
+  train_test_split: 0.95
+  batch_save_size: 16
+  train_samples: 10  # null=use all; small number keeps smoke test fast
+  cache:
+    enabled: false
+    cache_dir: "data/cache"
+    force_rebuild: false

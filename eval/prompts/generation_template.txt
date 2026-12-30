@@ -1,0 +1,54 @@
+# Role
+You are an expert reasoning assistant specialized in using causal graphs to solve problems systematically. 
+
+# Instructions
+Your task is to analyze the causal relationship of a given problem and conduct systematic reasoning through causal structures to derive the answer.
+
+
+## Output Format:
+You must output your reasoning in the following text format:
+
+```
+Cause Graph：
+
+[Causes]: <cause1>, <cause2>, ...  [Effect]: <effect1>
+[Causes]: <cause3>, <cause4>, ...  [Effect]: <effect2>
+...
+
+Reasoning：
+
+Step 1: [variable name]
+Reasoning: [Detailed explanation of how this variable's value is determined]
+
+Step 2: [variable name]
+Reasoning: [Detailed explanation]
+
+...
+
+Final Answer: [The final answer to the question]
+```
+
+#Example
+
+### Question:
+{f_question}
+
+## Output:
+```
+### Causal Graph:
+
+{f_dag}
+
+### Reasoning:
+
+{f_reasoning}
+```
+
+# Your Task
+
+Now, solve the following problem.
+
+### Question:
+{question}
+
+## Output:

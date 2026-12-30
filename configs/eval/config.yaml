@@ -1,0 +1,116 @@
+# Prompt template settings
+prompt:
+  template_dir: "prompts"
+  default_template: "eval_lora_template.txt"
+  templates:
+    generation:
+      path: "generation_template.txt"
+      description: "完整推理模板，包含few-shot示例"
+    eval_lora:
+      path: "eval_lora_template.txt"
+      description: "LoRA评估模板，仅包含问题"
+    eval_zero_shot:
+      path: "eval_zero_shot_template.txt"
+      description: "零-shot评估模板，仅包含问题"
+    eval_one_shot:
+      path: "eval_one_shot_template.txt"
+      description: "One-shot评估模板，包含一个示例（问题+前向推理）"
+
+# vLLM Offline Inference Configuration
+vllm:
+  model_base_path: ""  # 留空→用 env DDST_MODEL_ROOT（迁移机器设置此 env）；或运行时 --model-base-path 覆盖
+  # model_name: "google/gemma-7b-it" 
+  model_name: "mistralai/Mistral-7B-Instruct-v0.3"
+  # model_name: "meta-llama/Llama-3.1-8B-Instruct"
+  temperature: 0.0
+  max_tokens: 2048
+  top_p: 1.0
+  top_k: -1
+  stop:
+    - "####"
+  answer_stop_patterns:
+    - "[Tt]he answer is\\s*.+"
+    - "[Ff]inal [Aa]nswer[:\\s].+"
+    - "[Tt]he final answer is\\s*.+"
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.5
+  max_loras: 1
+  max_lora_rank: 16
+  dtype: "auto"
+  trust_remote_code: false
+  max_model_len: 4096
+  # vLLM attention backend: 留空 → env DDST_VLLM_ATTENTION_BACKEND → "TRITON_ATTN"。
+  # 驱动 570 (CUDA 12.8) 无法运行 vLLM 0.19.1 内置 FlashAttention 的 PTX，TRITON_ATTN 可用；
+  # 更新的驱动可改为 "FLASH_ATTN" 或 "auto"。
+  attention_backend: "TRITON_ATTN"
+  # 每次 llm.generate 提交多少条 prompt（= 解码并发度）。
+  # 实测（A0/gemma-7b/GSM8K 120 条，max_tokens 512）：16 → 466.41s，256 → 76.61s，**6.09×**，
+  # 且两者准确率完全相同（25/120）——batch 只影响调度，不影响结果。
+  # 原值 16 使 vLLM 的 continuous batching 长期只有十几条并发，GPU 严重闲置。
+  # 显存不足时 vLLM 会自行按 KV 预算排队，不会 OOM；共享卡上可用 --batch-size 128 折中。
+  inference_batch_size: 256
+
+# LoRA adapter settings
+lora:
+  use_lora: true
+  # lora_path 由运行时 --lora-path 传入（指向 train/adapters/.../final）；此处留空
+  lora_path: ""
+
+# Evaluation settings
+eval:
+  data_dir: "data"
+  log_dir: "logs"
+  result_dir: "results"
+  log_level: "INFO"
+  # DAG 结构指标（解析率 / 无环率 / 平均边数，有 gold DAG 时再加边级 P/R/F1
+  # 与节点覆盖率），写入 <result_dir>/.../final/dag_metrics.json
+  dag_metrics: true
+
+# Dataset list to evaluate (leave empty to evaluate all)
+# 论文 Table 1：ANLI ARC CSQA Date GSM8K MATH SQA
+# 论文 Table 3：BoolQ OBQA e-SNLI GSM8K-R
+datasets:
+  - GSM8K_test.json
+  # --- Table 1 ---
+  # - SQA_test.json
+  # - ANLI_test.json
+  # - ARC_test.json
+  # - CSQA_test.json
+  # - Date_test.json
+  # - MATH_test.json
+  # --- Table 3 (数据需先用 eval/script/prepare_table3_data.py 生成) ---
+  # - BoolQ_test.json
+  # - OBQA_test.json
+  # - eSNLI_test.json
+  # - GSM8K_R_test.json
+
+# 论文 Table 1 / Table 3 的成套评测清单，供一键脚本使用
+paper_table1_datasets:
+  - ANLI_test.json
+  - ARC_test.json
+  - CSQA_test.json
+  - Date_test.json
+  - GSM8K_test.json
+  - MATH_test.json
+  - SQA_test.json
+paper_table3_datasets:
+  - BoolQ_test.json
+  - OBQA_test.json
+  - eSNLI_test.json
+  - GSM8K_R_test.json
+
+# Template to grammar file mapping
+# 注意：CGMD 的推理通道是 joint generation（DAG → 图引导推理 → 答案）。
+# eval_lora_template 因此映射到 cgmd_joint.bnf（约束 DAG 段），而不是只允许
+# reasoning + 数字答案的 lora.bnf——后者会把 DAG 段整体屏蔽掉。
+template_grammar_map:
+  eval_zero_shot_template: "zero_shot.bnf"
+  eval_zero_shot_structured: "zero_shot.bnf"
+  eval_lora_template: "cgmd_joint.bnf"
+  eval_lora_structured: "cgmd_joint.bnf"
+  eval_one_shot_template: "one_shot.bnf"
+  eval_one_shot_structured: "one_shot.bnf"
+  generation_template: "generation.bnf"
+  generation_structured: "generation.bnf"
+  reasoning_template: "reasoning.bnf"
+  reasoning_structured: "reasoning.bnf"

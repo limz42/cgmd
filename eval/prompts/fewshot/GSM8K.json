@@ -1,0 +1,16 @@
+[
+    {
+        "f_question": "A store sells apples for $2 each and oranges for $3 each. If a customer buys 5 apples and 3 oranges, how much does the customer spend in total?",
+        "f_forward_reasoning": "To find the total cost, I need to calculate the cost of apples and oranges separately, then add them together.\n- Cost of apples = 5 apples × $2/apple = $10\n- Cost of oranges = 3 oranges × $3/orange = $9\n- Total cost = $10 + $9 = $19",
+        "f_dag": "[Causes]: apple quantity, apple price  [Effect]: total apple cost\n[Causes]: orange quantity, orange price  [Effect]: total orange cost\n[Causes]: total apple cost, total orange cost  [Effect]: total cost",
+        "f_reasoning": "Step 1: total apple cost\nReasoning: Based on causal relationship \"[Causes]: apple quantity, apple price → [Effect]: total apple cost\". From the question, apple quantity = 5, apple price = $2. Calculate: 5 × 2 = 10\n\nStep 2: total orange cost\nReasoning: Based on causal relationship \"[Causes]: orange quantity, orange price → [Effect]: total orange cost\". From the question, orange quantity = 3, orange price = $3. Calculate: 3 × 3 = 9\n\nStep 3: total cost\nReasoning: Based on causal relationship \"[Causes]: total apple cost, total orange cost → [Effect]: total cost\". From Step 1, total apple cost = 10. From Step 2, total orange cost = 9. Calculate: 10 + 9 = 19\n\nFinal Answer: 19",
+        "f_answer": "19"
+    },
+    {
+        "f_question": "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+        "f_forward_reasoning": "Here's how to solve the problem:\n\n* **May Sales:** Natalia sold half as many clips in May as she did in April, so she sold 48 clips / 2 = 24 clips in May.\n* **Total Sales:** To find the total number of clips sold, we add the April sales and the May sales: 48 clips + 24 clips = 72 clips.",
+        "f_dag": "[Causes]: April clips quantity  [Effect]: May clips quantity\n[Causes]: April clips quantity, May clips quantity  [Effect]: total clips sold",
+        "f_reasoning": "Step 1: May clips quantity\nReasoning: Based on causal relationship \"[Causes]: April clips quantity → [Effect]: May clips quantity\". From the question, April clips quantity = 48. Since May sales are half of April: 48 / 2 = 24\n\nStep 2: total clips sold\nReasoning: Based on causal relationship \"[Causes]: April clips quantity, May clips quantity → [Effect]: total clips sold\". From the question, April clips quantity = 48. From Step 1, May clips quantity = 24. Calculate: 48 + 24 = 72\n\nFinal Answer: 72",
+        "f_answer": "72"
+    }
+]

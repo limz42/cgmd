@@ -1,0 +1,20 @@
+# 全量测试配置文件
+# 遍历所有模型-数据集-模板组合
+# 遍历顺序：模型 → 数据集 → 模板
+
+full_test:
+  models:
+    - "gemma-7b-it"
+    - "mistral-7b"
+  datasets:
+    - "GSM8K"
+    - "MATH"
+    - "CSQA"
+    - "ARC"
+    - "ANLI"
+    - "Date"
+    - "SQA"
+  templates:
+    - "zero_shot"
+    - "reasoning_few_shot"
+    - "zero_shot_with_causal_graph"

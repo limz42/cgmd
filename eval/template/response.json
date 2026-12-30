@@ -1,0 +1,78 @@
+{
+    "question": "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+    "forward_reasoning": "Here's how to solve the problem:\n\n* **May Sales:** Natalia sold half as many clips in May as she did in April, so she sold 48 clips / 2 = 24 clips in May.\n* **Total Sales:** To find the total number of clips sold, we add the April sales and the May sales: 48 clips + 24 clips = 72 clips.\n\n**The answer is 72** \n",
+    "gold_answer": 72.0,
+    "positive": {
+      "dag": "[Causes]: April sales  [Effect]: May sales\n[Causes]: April sales, May sales  [Effect]: total clips sold",
+      "dag_reasoning": "```\nStep 1: April sales\nReasoning: Natalia sold 48 clips in April.\n\nStep 2: May sales\nReasoning: Natalia sold half as many clips in May as she did in April. So, May sales = 48 / 2 = 24\n\nStep 3: total clips sold\nReasoning: From Step 1, April sales = 48. From Step 2, May sales = 24. Calculate: 48 + 24 = 72\n\nFinal Answer: 72\n```",
+      "dag_answer": "72"
+    },
+    "negative": []
+  },
+  {
+    "question": "Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?",
+    "forward_reasoning": "Here's how to solve this problem:\n\n1. **Convert minutes to hours:** There are 60 minutes in an hour, so 50 minutes is equal to 50/60 = 5/6 of an hour.\n2. **Calculate earnings:** Since Weng earns $12 per hour, for 5/6 of an hour she would earn (5/6) * $12 = $10.\n\nThe answer is $10. \n",
+    "gold_answer": 10.0,
+    "positive": {
+      "dag": "```\n[Causes]: babysitting duration in minutes  [Effect]: babysitting duration in hours\n[Causes]: hourly wage, babysitting duration in hours  [Effect]: total earnings\n```",
+      "dag_reasoning": "```\nStep 1: babysitting duration in hours\nReasoning: From the question, babysitting duration in minutes = 50. Convert to hours: 50 / 60 = 0.8333...\n\nStep 2: total earnings\nReasoning: From Step 1, babysitting duration in hours = 0.8333. From the question, hourly wage = $12. Calculate: 0.8333 × 12 = 10\n\nFinal Answer: 10\n```",
+      "dag_answer": "10"
+    },
+    "negative": []
+  },
+  {
+    "question": "Julie is reading a 120-page book. Yesterday, she was able to read 12 pages and today, she read twice as many pages as yesterday. If she wants to read half of the remaining pages tomorrow, how many pages should she read?",
+    "forward_reasoning": "Here's the step-by-step reasoning:\n\n1. **Calculate today's reading:** Julie read twice as many pages today as yesterday, so she read 12 pages * 2 = 24 pages today.\n\n2. **Calculate total pages read so far:** In total, Julie has read 12 pages + 24 pages = 36 pages.\n\n3. **Calculate the number of remaining pages:** The book has 120 pages, and she has read 36, so there are 120 pages - 36 pages = 84 pages remaining.\n\n4. **Calculate the number of pages to read tomorrow:** Julie wants to read half of the remaining pages tomorrow, so she should read 84 pages / 2 = 42 pages.\n\n**The answer is 42** \n",
+    "gold_answer": 42.0,
+    "positive": {
+      "dag": "```\n[Causes]: yesterday's page count  [Effect]: today's page count\n[Causes]: yesterday's page count  [Effect]: total pages read so far\n[Causes]: total pages read so far  [Effect]: remaining pages\n[Causes]: remaining pages  [Effect]: pages to read tomorrow\n```",
+      "dag_reasoning": "```\nStep 1: yesterday's page count\nReasoning: From the question, yesterday's page count = 12\n\nStep 2: today's page count\nReasoning: From Step 1, today's page count = 2 × 12 = 24\n\nStep 3: total pages read so far\nReasoning: From Step 1, yesterday's page count = 12. From Step 2, today's page count = 24. Calculate: 12 + 24 = 36\n\nStep 4: remaining pages\nReasoning: From Step 3, total pages read so far = 36. Total pages in the book = 120. Calculate: 120 - 36 = 84\n\nStep 5: pages to read tomorrow\nReasoning: From Step 4, remaining pages = 84. She wants to read half of the remaining pages tomorrow. Calculate: 84 / 2 = 42\n\nFinal Answer: 42\n```",
+      "dag_answer": "42"
+    },
+    "negative": []
+  },
+  {
+    "question": "James writes a 3-page letter to 2 different friends twice a week.  How many pages does he write a year?",
+      "forward_reasoning": "Here's how to solve this problem:\n\n1. **Calculate pages per letter:** James writes a 3-page letter, so each letter is 3 pages long.\n2. **Calculate pages per friend:** He writes to 2 friends, so he writes 3 pages/letter * 2 friends = 6 pages per week.\n3. **Calculate pages per year:** He writes twice a week, so he writes 6 pages/week * 2 times/week = 12 pages per week.\n4. **Calculate total pages:** There are 52 weeks in a year, so he writes 12 pages/week * 52 weeks/year = 624 pages per year.\n\n**The answer is 624** \n",
+    "gold_answer": 624.0,
+    "positive": {
+      "dag": "[Causes]: letter length  [Effect]: pages per letter\n[Causes]: number of friends, pages per letter  [Effect]: pages per friend\n[Causes]: frequency of writing, pages per friend  [Effect]: pages per week\n[Causes]: weeks in a year, pages per week  [Effect]: total pages per year",
+      "dag_reasoning": "```\nStep 1: letter length\nReasoning: The problem states that James writes a 3-page letter. So, letter length = 3.\n\nStep 2: pages per letter\nReasoning: From the question, letter length = 3. So, pages per letter = 3.\n\nStep 3: pages per friend\nReasoning: From the question, number of friends = 2, pages per letter = 3. So, pages per friend = 2 × 3 = 6.\n\nStep 4: pages per week\nReasoning: From the question, frequency of writing = 2 times a week, pages per friend = 6. So, pages per week = 2 × 6 = 12.\n\nStep 5: total pages per year\nReasoning: From the question, weeks in a year = 52, pages per week = 12. So, total pages per year = 52 × 12 = 624.\n\nFinal Answer: 624\n```",
+      "dag_answer": "624"
+    },
+    "negative": []
+  },
+  {
+    "question": "Mark has a garden with flowers. He planted plants of three different colors in it. Ten of them are yellow, and there are 80% more of those in purple. There are only 25% as many green flowers as there are yellow and purple flowers. How many flowers does Mark have in his garden?",
+    "forward_reasoning": "Here's how to solve the problem step-by-step:\n\n1. **Calculate the number of purple flowers:**\n   - 80% of 10 yellow flowers is (80/100) * 10 = 8 flowers.\n   - There are 10 + 8 = 18 purple flowers.\n\n2. **Calculate the total number of yellow and purple flowers:**\n   - There are 10 + 18 = 28 yellow and purple flowers.\n\n3. **Calculate the number of green flowers:**\n   - 25% of 28 yellow and purple flowers is (25/100) * 28 = 7 flowers.\n\n4. **Calculate the total number of flowers:**\n   - Mark has a total of 10 + 18 + 7 = 35 flowers.\n\n**The answer is 35** \n",
+    "gold_answer": 35.0,
+    "positive": {
+      "dag": "[Causes]: yellow flower count  [Effect]: purple flower increase amount\n[Causes]: purple flower increase amount, yellow flower count  [Effect]: purple flower count\n[Causes]: yellow flower count, purple flower count  [Effect]: yellow and purple flower total\n[Causes]: yellow and purple flower total  [Effect]: green flower count\n[Causes]: yellow flower count, purple flower count, green flower count  [Effect]: total flower count",
+      "dag_reasoning": "```\nStep 1: yellow flower count\nReasoning: From the question, yellow flower count = 10\n\nStep 2: purple flower increase amount\nReasoning: There are 80% more purple flowers than yellow flowers. Calculate: 10 × 0.8 = 8\n\nStep 3: purple flower count\nReasoning: From Step 2, purple flower increase amount = 8. Add to yellow flower count: 10 + 8 = 18\n\nStep 4: yellow and purple flower total\nReasoning: From Step 3, purple flower count = 18. Add to yellow flower count: 18 + 10 = 28\n\nStep 5: green flower count\nReasoning: There are 25% as many green flowers as there are yellow and purple flowers. Calculate: 28 × 0.25 = 7\n\nStep 6: total flower count\nReasoning: From Step 5, green flower count = 7. Add to yellow and purple flower total: 28 + 7 = 35\n\nFinal Answer: 35\n```",
+      "dag_answer": "35"
+    },
+    "negative": []
+  },
+  {
+    "question": "Albert is wondering how much pizza he can eat in one day. He buys 2 large pizzas and 2 small pizzas. A large pizza has 16 slices and a small pizza has 8 slices. If he eats it all, how many pieces does he eat that day?",
+    "forward_reasoning": "Here's how to solve the problem:\n\n1. **Calculate the total slices from large pizzas:** 2 large pizzas * 16 slices/pizza = 32 slices\n2. **Calculate the total slices from small pizzas:** 2 small pizzas * 8 slices/pizza = 16 slices\n3. **Add the slices from both sizes:** 32 slices + 16 slices = 48 slices\n\nThe answer is 48. \n",
+    "gold_answer": 48.0,
+    "positive": {
+      "dag": "[Causes]: number of large pizzas, slices per large pizza [Effect]: total slices from large pizzas\n[Causes]: number of small pizzas, slices per small pizza [Effect]: total slices from small pizzas\n[Causes]: total slices from large pizzas, total slices from small pizzas [Effect]: total slices eaten",
+      "dag_reasoning": "```\nStep 1: total slices from large pizzas\nReasoning: From the question, number of large pizzas = 2, slices per large pizza = 16. Calculate: 2 × 16 = 32\n\nStep 2: total slices from small pizzas\nReasoning: From the question, number of small pizzas = 2, slices per small pizza = 8. Calculate: 2 × 8 = 16\n\nStep 3: total slices eaten\nReasoning: From Step 1, total slices from large pizzas = 32. From Step 2, total slices from small pizzas = 16. Calculate: 32 + 16 = 48\n\nFinal Answer: 48\n```",
+      "dag_answer": "48"
+    },
+    "negative": []
+  },
+  {
+    "question": "A deep-sea monster rises from the waters once every hundred years to feast on a ship and sate its hunger. Over three hundred years, it has consumed 847 people. Ships have been built larger over time, so each new ship has twice as many people as the last ship. How many people were on the ship the monster ate in the first hundred years?",
+    "forward_reasoning": "Here's how we can solve this problem:\n\n1. **Figure out the number of ships:** The monster eats a ship every hundred years, and it has been active for three hundred years. This means it has eaten 300 years / 100 years/ship = 3 ships.\n\n2. **Set up a pattern:** Since each ship has twice as many people as the previous one, we can represent the number of people on each ship as a geometric sequence: \n    * Ship 1: x people\n    * Ship 2: 2x people\n    * Ship 3: 4x people\n\n3. **Total people:** The total number of people eaten is the sum of the people on each ship: x + 2x + 4x = 847\n\n4. **Solve for x:** Combine the terms: 7x = 847\n    * Divide both sides by 7: x = 121\n\n**The answer is 121** \n",
+    "gold_answer": 121.0,
+    "positive": {
+      "dag": "[Causes]: time duration, eating frequency  [Effect]: number of ships eaten\n[Causes]: number of ships eaten, growth rate per ship  [Effect]: people on ship 2\n[Causes]: people on ship 2, growth rate per ship  [Effect]: people on ship 3\n[Causes]: people on ship 1, people on ship 2, people on ship 3  [Effect]: total people eaten\n[Causes]: total people eaten  [Effect]: people on ship 1",
+      "dag_reasoning": "```\nStep 1: number of ships eaten\nReasoning: The monster rises once every hundred years, and over three hundred years, it has consumed 847 people. So, the number of ships eaten is 300 / 100 = 3.\n\nStep 2: people on ship 2\nReasoning: The growth rate per ship is given as twice as many people as the last ship. Since the first ship had x people, the second ship had 2x people, and the third ship had 4x people. The total people eaten is x + 2x + 4x = 7x. We know the total people eaten is 847, so 7x = 847. Solving for x: x = 847 / 7 = 121.\n\nStep 3: people on ship 3\nReasoning: From Step 2, people on ship 2 = 2x = 242. From the growth rate per ship, people on ship 3 = 2 * people on ship 2 = 2 * 242 = 484.\n\nStep 4: total people eaten\nReasoning: From Step 3, people on ship 1 = x = 121, people on ship 2 = 242, people on ship 3 = 484. Total people eaten = 121 + 242 + 484 = 847.\n\nStep 5: people on ship 1\nReasoning: From the causal graph, the final effect is \"people on ship 1\", which is x. From Step 2, x = 121.\n\nFinal Answer: 121\n```",
+      "dag_answer": "121"
+    },
+    "negative": []
+  },
+

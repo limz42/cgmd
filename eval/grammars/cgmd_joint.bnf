@@ -1,0 +1,39 @@
+# CGMD joint-generation grammar: causal graph -> graph-guided reasoning -> answer
+# 与 eval_lora_template.txt 的输出通道一致（# DAG / # Reasoning / Final Answer）。
+# 相比 lora.bnf（只允许 reasoning + 数字答案），这里额外约束 DAG 段落，使
+# 结构化输出可用于结构指标统计；答案支持数字、分数与常见文字答案。
+root ::= dag_section reasoning_section answer_section
+
+dag_section ::= "# DAG\n" clauses
+clauses ::= clause ("" | "\n" clause)*
+clause ::= "[Causes]: " cause_list " [Effect]: " node "\n"
+
+cause_list ::= node (", " node)*
+node ::= node_char+
+
+reasoning_section ::= "# Reasoning\n" steps
+steps ::= step ("" | "\n" step)*
+step ::= "Step " digits ": " text_line
+
+answer_section ::= "\nFinal Answer: " answer
+
+text_line ::= text_char*
+text_char ::= [^\n]
+
+digits ::= digit+
+digit ::= [0-9]
+
+answer ::= value
+value ::= number | word_list
+
+number ::= sign? digits ("." digits)? fraction?
+fraction ::= "/" digits
+sign ::= "-"
+
+word_list ::= word (" " word)*
+word ::= word_char+
+word_char ::= [A-Za-z0-9_\-\.\'$%/\\{}(),]
+
+# DAG 节点名允许变量风格（下划线/数字/撇号/空格），但禁止换行与方括号，
+# 以免与 [Causes]/[Effect] 标记冲突。
+node_char ::= [A-Za-z0-9 _\-\.\'$%/\\(),]

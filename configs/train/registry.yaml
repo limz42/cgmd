@@ -1,0 +1,52 @@
+# 模型和数据集注册表
+# 注册所有可用的模型和数据集，指定各自的配置文件路径
+
+models:
+  gemma-7b-it:
+    config_file: "config/models/gemma-7b-it.yaml"
+  mistral-7b-it:
+    config_file: "config/models/mistral-7b-it.yaml"
+
+datasets:
+  ANLI:
+    config_file: "config/datasets/ANLI.yaml"
+  ARC:
+    config_file: "config/datasets/ARC.yaml"
+  SQA:
+    config_file: "config/datasets/SQA.yaml"
+  Date:
+    config_file: "config/datasets/Date.yaml"
+  MATH:
+    config_file: "config/datasets/MATH.yaml"
+  MATH_jlight:
+    config_file: "config/datasets/MATH_jlight.yaml"
+  MATH_jlight_v2:
+    config_file: "config/datasets/MATH_jlight_v2.yaml"
+  MATH_jlight_mistral:
+    config_file: "config/datasets/MATH_jlight_mistral.yaml"
+  MATH_jlight_v2_mistral:
+    config_file: "config/datasets/MATH_jlight_v2_mistral.yaml"
+  MATH_selfdistill_small:
+    config_file: "config/datasets/MATH_selfdistill_small.yaml"
+  CSQA:
+    config_file: "config/datasets/CSQA.yaml"
+  GSM8K:
+    config_file: "config/datasets/GSM8K.yaml"
+  # TabMWP:
+  #   config_file: "config/datasets/TabMWP.yaml"
+  # Non-destructive smoke-test dataset (10-sample pipeline verification).
+  # Points to a separate input file so real GSM8K.json (5948 samples) is untouched.
+  GSM8K_fused:
+    config_file: "config/datasets/GSM8K_fused.yaml"
+  GSM8K_smoke:
+    config_file: "config/datasets/GSM8K_smoke.yaml"
+ 
+  
+
+# GPU配置
+gpu:
+  available_gpus:
+    - 0
+    - 1
+  default_gpu: 0
+  oom_retry_wait_minutes: 20

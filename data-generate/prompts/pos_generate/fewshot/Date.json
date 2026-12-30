@@ -1,0 +1,68 @@
+[
+  {
+    "f_question": "Yesterday was April 30, 2021. What is the date tomorrow in MM/DD/YYYY? (A) 05/01/2021 (B) 04/29/2021 (C) 03/14/2021 (D) 05/02/2021 (E) 05/02/1960 (F) 04/11/2021.",
+    "f_forward_reasoning": "Here are the solution steps:\n\n1. **Yesterday** was April 30, 2021.\n2. **Today** is May 1, 2021 (April has 30 days).\n3. **Tomorrow** is May 2, 2021.\n4. In MM/DD/YYYY format, May 2, 2021 is 05/02/2021.\n\nThe answer is (D).",
+    "f_dag": "[Causes]: yesterday's date, the total number of days in the month of yesterday  [Effect]: whether yesterday was the last day of its month\n[Causes]: whether yesterday was the last day of its month  [Effect]: today's date\n[Causes]: today's date, the total number of days in the month of today  [Effect]: whether today is the last day of its month\n[Causes]: whether today is the last day of its month  [Effect]: tomorrow's date",
+    "f_reasoning": "Step 1: Yesterday was April 30, 2021, and April has 30 days, so yesterday was the last day of April.\n\nStep 2: Yesterday was the last day of April, so today's date is May 1, 2021.\n\nStep 3: Today is May 1, 2021, and May has 31 days, so today is not the last day of May, and tomorrow's date is May 2, 2021.\n\nStep 4: Tomorrow's date is May 2, 2021, which in MM/DD/YYYY format is 05/02/2021.\n\nFinal Answer: D"
+  },
+  {
+    "f_question": "Jane was born on the last day of Feburary in 2001. Today is her 16-year-old birthday. What is the date a month ago in MM/DD/YYYY? (A) 01/14/2017 (B) 02/03/2017 (C) 01/21/2017 (D) 01/28/2017 (E) 11/12/2016.",
+    "f_forward_reasoning": "Let's work through this step by step:\n\n* **Determine Jane's birth date:** The last day of February in 2001. Since 2001 is not a leap year (not divisible by 4), February has 28 days. So Jane was born on 02/28/2001.\n* **Determine today's date:** Today is Jane's 16-year-old birthday, which means 16 years after her birth: 02/28/2017.\n* **Calculate a month ago:** Subtracting one month from 02/28/2017 gives 01/28/2017.\n\n**The answer is (D)**",
+    "f_dag": "[Causes]: 2001 is not a leap year  [Effect]: the last day of February 2001 is 02/28/2001\n[Causes]: Jane was born on 02/28/2001, today is her 16-year-old birthday  [Effect]: today is 02/28/2017\n[Causes]: today is 02/28/2017, subtracting one month  [Effect]: the date a month ago is 01/28/2017",
+    "f_reasoning": "Step 1: Since 2001 is not a leap year, the last day of February 2001 is 02/28/2001.\n\nStep 2: Jane was born on 02/28/2001, and today is her 16-year-old birthday, therefore today is 02/28/2017.\n\nStep 3: Today is 02/28/2017, and subtracting one month gives 01/28/2017, therefore the date a month ago is 01/28/2017.\n\nFinal Answer: D"
+  },
+  {
+    "f_question": "The deadline is Jun 1, 2021, which is 2 days away from now. What is the date yesterday in MM/DD/YYYY? (A) 05/22/2021 (B) 06/05/2021 (C) 07/29/2021 (D) 06/12/2021 (E) 06/17/2021 (F) 05/29/2021.",
+    "f_forward_reasoning": "Let's work through this step by step:\n\n* **Determine today's date:** The deadline is June 1, 2021, which is 2 days away. This means today is May 30, 2021 (05/30/2021).\n* **Calculate yesterday:** Subtracting one day from 05/30/2021 gives 05/29/2021.\n\n**The answer is (F)**",
+    "f_dag": "[Causes]: the deadline is Jun 1, 2021, which is 2 days away  [Effect]: today is 05/30/2021\n[Causes]: today is 05/30/2021, subtracting one day  [Effect]: yesterday is 05/29/2021",
+    "f_reasoning": "Step 1: The deadline is June 1, 2021, which is 2 days away, therefore today is 05/30/2021.\n\nStep 2: Today is 05/30/2021, and subtracting one day gives 05/29/2021, therefore yesterday is 05/29/2021.\n\nFinal Answer: F"
+  },
+  {
+    "f_question": "Jane thinks today is 6/18/2019, but John thinks today is 6/19/2019. Jane is correct. What is the date one week ago from today in MM/DD/YYYY? (A) 06/12/2019 (B) 06/11/1942 (C) 07/29/2019 (D) 06/11/2019 (E) 05/28/2019 (F) 06/02/2019.",
+    "f_forward_reasoning": "Let's work through this step by step:\n\n* **Determine today's date:** Jane thinks today is 6/18/2019 and John thinks today is 6/19/2019. Since Jane is correct, today is 06/18/2019.\n* **Calculate one week ago:** Subtracting 7 days from 06/18/2019 gives 06/11/2019.\n\n**The answer is (D)**",
+    "f_dag": "[Causes]: Jane thinks today is 6/18/2019, Jane is correct  [Effect]: today is 06/18/2019\n[Causes]: today is 06/18/2019, subtracting 7 days  [Effect]: the date one week ago is 06/11/2019",
+    "f_reasoning": "Step 1: Jane thinks today is 6/18/2019, and Jane is correct, therefore today is 06/18/2019.\n\nStep 2: Today is 06/18/2019, and subtracting 7 days gives 06/11/2019, therefore the date one week ago is 06/11/2019.\n\nFinal Answer: D"
+  },
+  {
+    "f_question": "Jane booked a flight for tomorrow, Jul 29, 2002. What is the date today in MM/DD/YYYY? (A) 09/11/2002 (B) 10/09/2002 (C) 11/28/2002 (D) 07/28/2002 (E) 08/18/2002 (F) 07/16/2002.",
+    "f_forward_reasoning": "Let's work through this step by step:\n\n* **Determine today's date:** Jane booked a flight for tomorrow, which is July 29, 2002. Since tomorrow is July 29, today must be one day before, which is July 28, 2002 (07/28/2002).\n\n**The answer is (D)**",
+    "f_dag": "[Causes]: tomorrow is Jul 29, 2002  [Effect]: today is one day before Jul 29, 2002\n[Causes]: one day before Jul 29, 2002  [Effect]: today is 07/28/2002",
+    "f_reasoning": "Step 1: Tomorrow is July 29, 2002, therefore today is one day before July 29, 2002.\n\nStep 2: One day before July 29, 2002 is July 28, 2002, therefore today is 07/28/2002.\n\nFinal Answer: D"
+  },
+  {
+    "f_question": "Jane thought today is 3/11/2002, but today is in fact Mar 12, which is 1 day later. What is the date yesterday in MM/DD/YYYY? (A) 03/12/2002 (B) 03/11/2002 (C) 02/11/2002 (D) 03/10/2002 (E) 04/23/2002 (F) 12/11/2002.",
+    "f_forward_reasoning": "Let's work through this step by step:\n\n* **Determine today's actual date:** Jane thought today is 3/11/2002, but today is actually 1 day later, which is March 12, 2002 (03/12/2002).\n* **Calculate yesterday:** Subtracting one day from 03/12/2002 gives 03/11/2002.\n\n**The answer is (B)**",
+    "f_dag": "[Causes]: Jane thought today is 3/11/2002, today is 1 day later  [Effect]: today is actually 03/12/2002\n[Causes]: today is 03/12/2002, subtracting one day  [Effect]: yesterday is 03/11/2002",
+    "f_reasoning": "Step 1: Jane thought today is 3/11/2002, but today is actually 1 day later, therefore today is 03/12/2002.\n\nStep 2: Today is 03/12/2002, and subtracting one day gives 03/11/2002, therefore yesterday is 03/11/2002.\n\nFinal Answer: B"
+  },
+  {
+    "f_question": "Today, 8/3/1997, is a day that we will never forget. What is the date a month ago in MM/DD/YYYY? (A) 07/03/1997 (B) 07/02/1997 (C) 08/03/1996 (D) 06/12/1997 (E) 07/12/1997 (F) 09/22/1997.",
+    "f_forward_reasoning": "Let's work through this step by step:\n\n* **Identify today's date:** The question directly states today is 8/3/1997 (August 3, 1997).\n* **Calculate a month ago:** Subtracting one month from August 3 gives July 3, 1997 (07/03/1997).\n\n**The answer is (A)**",
+    "f_dag": "[Causes]: the question states today is 8/3/1997  [Effect]: today is 08/03/1997\n[Causes]: today is 08/03/1997, subtracting one month  [Effect]: the date a month ago is 07/03/1997",
+    "f_reasoning": "Step 1: The question states today is 8/3/1997, therefore today is 08/03/1997.\n\nStep 2: Today is 08/03/1997, and subtracting one month gives 07/03/1997, therefore the date a month ago is 07/03/1997.\n\nFinal Answer: A"
+  },
+  {
+    "f_question": "Jane quited her job on Mar 20, 2020. 176 days have passed since then. What is the date one week ago from today in MM/DD/YYYY? (A) 08/15/2020 (B) 02/05/2021 (C) 09/05/2020 (D) 09/06/2020 (E) 09/04/2020.",
+    "f_forward_reasoning": "Let's work through this step by step:\n\n* **Determine today's date:** Jane quit on March 20, 2020. Adding 176 days: March has 11 remaining days (20 to 31), April has 30 days (total 41), May has 31 days (total 72), June has 30 days (total 102), July has 31 days (total 133), August has 31 days (total 164), and September needs 12 more days (total 176). So today is September 12, 2020 (09/12/2020).\n* **Calculate one week ago:** Subtracting 7 days from 09/12/2020 gives 09/05/2020.\n\n**The answer is (C)**",
+    "f_dag": "[Causes]: Jane quit on Mar 20, 2020, 176 days have passed  [Effect]: today is 09/12/2020\n[Causes]: today is 09/12/2020, subtracting 7 days  [Effect]: the date one week ago is 09/05/2020",
+    "f_reasoning": "Step 1: Jane quit on March 20, 2020, and 176 days have passed since then. Adding 176 days to March 20: March has 11 remaining days, April 30, May 31, June 30, July 31, August 31 (total 164), plus 12 days into September gives September 12, 2020, therefore today is 09/12/2020.\n\nStep 2: Today is 09/12/2020, and subtracting 7 days gives 09/05/2020, therefore the date one week ago is 09/05/2020.\n\nFinal Answer: C"
+  },
+  {
+    "f_question": "Tomorrow is 11/12/2019. What is the date yesterday in MM/DD/YYYY? (A) 09/10/2019 (B) 11/10/2019 (C) 11/11/2019 (D) 11/10/2076 (E) 11/06/2019 (F) 11/17/2019.",
+    "f_forward_reasoning": "Let's work through this step by step:\n\n* **Determine today's date:** Tomorrow is 11/12/2019, so today is one day before, which is 11/11/2019.\n* **Calculate yesterday:** Subtracting one day from 11/11/2019 gives 11/10/2019.\n\n**The answer is (B)**",
+    "f_dag": "[Causes]: tomorrow is 11/12/2019  [Effect]: today is 11/11/2019\n[Causes]: today is 11/11/2019, subtracting one day  [Effect]: yesterday is 11/10/2019",
+    "f_reasoning": "Step 1: Tomorrow is 11/12/2019, therefore today is 11/11/2019.\n\nStep 2: Today is 11/11/2019, and subtracting one day gives 11/10/2019, therefore yesterday is 11/10/2019.\n\nFinal Answer: B"
+  },
+  {
+    "f_question": "Jane thought today is 3/11/2002, but today is in fact Mar 12, which is 1 day later. What is the date one week ago from today in MM/DD/YYYY? (A) 03/05/2095 (B) 03/05/2002 (C) 03/12/2002 (D) 03/05/1932 (E) 03/06/2002 (F) 03/26/2002.",
+    "f_forward_reasoning": "Let's work through this step by step:\n\n* **Determine today's actual date:** Jane thought today is 3/11/2002, but today is actually 1 day later, which is March 12, 2002 (03/12/2002).\n* **Calculate one week ago:** Subtracting 7 days from 03/12/2002 gives 03/05/2002.\n\n**The answer is (B)**",
+    "f_dag": "[Causes]: Jane thought today is 3/11/2002, today is 1 day later  [Effect]: today is actually 03/12/2002\n[Causes]: today is 03/12/2002, subtracting 7 days  [Effect]: the date one week ago is 03/05/2002",
+    "f_reasoning": "Step 1: Jane thought today is 3/11/2002, but today is actually 1 day later, therefore today is 03/12/2002.\n\nStep 2: Today is 03/12/2002, and subtracting 7 days gives 03/05/2002, therefore the date one week ago is 03/05/2002.\n\nFinal Answer: B"
+  },
+  {
+    "f_question": "Jane and John married on Jan 2, 1958. Today is their golden wedding anniversary. What is the date 10 days ago in MM/DD/YYYY? (A) 08/23/2007 (B) 12/22/2007 (C) 12/17/2007 (D) 12/23/2007 (E) 03/29/2008.",
+    "f_forward_reasoning": "Let's work through this step by step:\n\n* **Determine today's date:** A golden wedding anniversary celebrates 50 years of marriage. Jane and John married on January 2, 1958, so their 50th anniversary is January 2, 2008 (01/02/2008).\n* **Calculate 10 days ago:** Subtracting 10 days from January 2, 2008: going back 2 days reaches December 31, 2007, then going back 8 more days reaches December 23, 2007 (12/23/2007).\n\n**The answer is (D)**",
+    "f_dag": "[Causes]: Jane and John married on Jan 2, 1958, golden wedding anniversary is 50 years  [Effect]: today is 01/02/2008\n[Causes]: today is 01/02/2008, subtracting 10 days  [Effect]: the date 10 days ago is 12/23/2007",
+    "f_reasoning": "Step 1: Jane and John married on January 2, 1958, and a golden wedding anniversary marks 50 years, therefore today is 01/02/2008.\n\nStep 2: Today is 01/02/2008, and subtracting 10 days (2 days back to December 31, 2007, then 8 more days back) gives December 23, 2007, therefore the date 10 days ago is 12/23/2007.\n\nFinal Answer: D"
+  }
+]

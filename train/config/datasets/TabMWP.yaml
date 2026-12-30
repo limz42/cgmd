@@ -1,0 +1,15 @@
+# 数据集配置: SQA
+# 每个注册的数据集对应一个独立的配置文件
+
+data:
+  input_file: "data/input/TabMWP.json"
+  preview_file: "data/output/TabMWP/preview.json"
+  stats_file: "data/output/TabMWP/training_stats.json"
+  preview_sample_count: 10
+  train_test_split: 0.95
+  batch_save_size: 16
+  train_samples: 6000
+  cache:
+    enabled: false
+    cache_dir: "data/cache"
+    force_rebuild: false

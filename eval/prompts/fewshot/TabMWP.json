@@ -1,0 +1,23 @@
+[
+    {
+        "f_question": "### Cookies baked\n\n| Day | Number of cookies |\n|---|---|\n| Friday | 163 |\n| Saturday | 281 |\n| Sunday | 263 |\n\n### Question\n\nHannah baked cookies each day for a bake sale. How many more cookies did Hannah bake on Saturday than on Sunday?",
+        "f_forward_reasoning": "To find how many more cookies were baked on Saturday than Sunday:\n1. Identify the number of cookies baked on Saturday: 281\n2. Identify the number of cookies baked on Sunday: 263\n3. Calculate the difference: 281 - 263 = 18",
+        "f_dag": "[Causes]: Saturday cookies, Sunday cookies  [Effect]: difference in cookies",
+        "f_reasoning": "Step 1: Identify Saturday cookies\nReasoning: From the table, Saturday cookies = 281\n\nStep 2: Identify Sunday cookies\nReasoning: From the table, Sunday cookies = 263\n\nStep 3: Calculate difference\nReasoning: Based on causal relationship \"[Causes]: Saturday cookies, Sunday cookies → [Effect]: difference in cookies\". From Step 1, Saturday cookies = 281. From Step 2, Sunday cookies = 263. Calculate: 281 - 263 = 18\n\nFinal Answer: 18",
+        "f_answer": "18"
+    },
+    {
+        "f_question": "### Coin collections\n\n| Name | Number of coins |\n|---|---|\n| Braden | 76 |\n| Camilla | 94 |\n| Rick | 86 |\n| Mary | 84 |\n| Hector | 80 |\n| Devin | 83 |\n| Emily | 82 |\n| Avery | 87 |\n\n### Question\n\nSome friends discussed the sizes of their coin collections. What is the mean of the numbers?",
+        "f_forward_reasoning": "To find the mean of the numbers:\n1. Add all the numbers: 76 + 94 + 86 + 84 + 80 + 83 + 82 + 87 = 672\n2. Count the total number of values: 8\n3. Calculate the mean: 672 ÷ 8 = 84",
+        "f_dag": "[Causes]: sum of all coins, count of people  [Effect]: mean number of coins",
+        "f_reasoning": "Step 1: Calculate sum of all coins\nReasoning: From the table, add all coin amounts: 76 + 94 + 86 + 84 + 80 + 83 + 82 + 87 = 672\n\nStep 2: Count total people\nReasoning: Count the number of people in the table: 8 people\n\nStep 3: Calculate mean\nReasoning: Based on causal relationship \"[Causes]: sum of all coins, count of people → [Effect]: mean number of coins\". From Step 1, sum = 672. From Step 2, count = 8. Calculate: 672 ÷ 8 = 84\n\nFinal Answer: 84",
+        "f_answer": "84"
+    },
+    {
+        "f_question": "### Coin collections\n\n| Name | Number of coins |\n|---|---|\n| Erica | 646 |\n| Hunter | 663 |\n| Damon | 643 |\n| Larry | 634 |\n\n### Question\n\nSome friends discussed the sizes of their coin collections. Who has the most coins?\n\n(A) Erica\n(B) Hunter\n(C) Damon\n(D) Larry",
+        "f_forward_reasoning": "To find who has the most coins:\n1. Compare all the numbers: 646, 663, 643, 634\n2. The largest number is 663\n3. 663 belongs to Hunter",
+        "f_dag": "[Causes]: all coin counts  [Effect]: person with most coins",
+        "f_reasoning": "Step 1: List all coin counts\nReasoning: From the table: Erica = 646, Hunter = 663, Damon = 643, Larry = 634\n\nStep 2: Find the maximum\nReasoning: Compare all values: 663 is the largest\n\nStep 3: Identify the person\nReasoning: Based on causal relationship \"[Causes]: all coin counts → [Effect]: person with most coins\". From Step 2, maximum = 663. From the table, 663 coins belong to Hunter, which corresponds to option (B).\n\nFinal Answer: B",
+        "f_answer": "B"
+    }
+]

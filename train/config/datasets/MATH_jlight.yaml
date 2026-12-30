@@ -1,0 +1,15 @@
+# 数据集配置: MATH_jlight
+# J-light 拒绝采样微调：teacher 数据 + 模型自采样的正确链（增强）
+
+data:
+  input_file: "data/input/MATH_jlight.json"
+  preview_file: "data/output/MATH_jlight/preview.json"
+  stats_file: "data/output/MATH_jlight/training_stats.json"
+  preview_sample_count: 10
+  train_test_split: 0.95
+  batch_save_size: 16
+  train_samples: null  # null=用全部（teacher + 拒绝采样链）
+  cache:
+    enabled: false
+    cache_dir: "data/cache"
+    force_rebuild: false

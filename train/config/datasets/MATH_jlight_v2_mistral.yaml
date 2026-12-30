@@ -1,0 +1,10 @@
+# J-light v2 mistral（路径质量过滤后）
+data:
+  input_file: "data/input/MATH_jlight_v2_mistral.json"
+  preview_file: "data/output/MATH_jlight_v2_mistral/preview.json"
+  stats_file: "data/output/MATH_jlight_v2_mistral/training_stats.json"
+  preview_sample_count: 10
+  train_test_split: 0.95
+  batch_save_size: 16
+  train_samples: null
+  cache: {enabled: false, cache_dir: "data/cache", force_rebuild: false}

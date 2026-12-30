@@ -1,0 +1,62 @@
+[
+  {
+    "f_question": "### Train tickets sold\n\n| Day | Number of tickets |\n|---|---|\n| Friday | 71 |\n| Saturday | 74 |\n| Sunday | 75 |\n| Monday | 72 |\n\n### Question\n\nThe transportation company tracked the number of train tickets sold in the past 4 days. On which day were the fewest train tickets sold?\n\n(A) Friday\n(B) Saturday\n(C) Sunday\n(D) Monday",
+    "f_forward_reasoning": "To find the day with the fewest tickets sold, we need to compare the number of tickets sold each day. Looking at the table: Friday has 71, Saturday has 74, Sunday has 75, and Monday has 72. The smallest number is 71, which corresponds to Friday.",
+    "f_dag": "[Causes]: the table provides ticket counts for each day  [Effect]: we can compare all values to find the minimum\n[Causes]: Friday has 71 tickets, Saturday has 74, Sunday has 75, Monday has 72  [Effect]: Friday has the smallest count of 71\n[Causes]: Friday has the smallest count  [Effect]: Friday is the day with the fewest tickets sold",
+    "f_reasoning": "Step 1: Read the ticket counts from the table: Friday = 71, Saturday = 74, Sunday = 75, Monday = 72.\n\nStep 2: Compare all values to find the minimum: 71 < 72 < 74 < 75.\n\nStep 3: The smallest value 71 corresponds to Friday, therefore Friday (A) is the day with the fewest tickets sold.\n\nFinal Answer: A"
+  },
+  {
+    "f_question": "### Donor levels\n\n| Donation level | Number of donors |\n|---|---|\n| Gold | 15 |\n| Silver | 68 |\n| Bronze | 58 |\n\n### Question\n\nThe Burlington Symphony categorizes its donors as gold, silver, or bronze depending on the amount donated. What fraction of donors are at the bronze level? Simplify your answer.",
+    "f_forward_reasoning": "To find the fraction of bronze donors, we need the number of bronze donors and the total number of donors. The total is 15 + 68 + 58 = 141. The fraction of bronze donors is 58/141, which cannot be simplified further since GCD(58, 141) = 1.",
+    "f_dag": "[Causes]: the table lists donor counts for each level  [Effect]: we can compute the total number of donors\n[Causes]: Gold = 15, Silver = 68, Bronze = 58  [Effect]: total donors = 15 + 68 + 58 = 141\n[Causes]: bronze donors = 58, total donors = 141  [Effect]: fraction of bronze donors = 58/141\n[Causes]: GCD(58, 141) = 1  [Effect]: 58/141 is already in simplest form",
+    "f_reasoning": "Step 1: Calculate the total number of donors: 15 + 68 + 58 = 141.\n\nStep 2: Form the fraction of bronze donors: 58 / 141.\n\nStep 3: Check if the fraction can be simplified. GCD(58, 141) = 1, so 58/141 is already in simplest form.\n\nFinal Answer: 58/141"
+  },
+  {
+    "f_question": "### Renting movies last month\n\n| Number of times | Frequency |\n|---|---|\n| 0 | 1 |\n| 1 | 18 |\n| 2 | 12 |\n| 3 | 13 |\n| 4 | 0 |\n\n### Question\n\nEmployees at Eve's Movies tracked the number of movies that customers rented last month. How many customers are there in all?",
+    "f_forward_reasoning": "The total number of customers is the sum of all frequencies in the table. Adding up the frequency column: 1 + 18 + 12 + 13 + 0 = 44 customers.",
+    "f_dag": "[Causes]: the frequency table lists the number of customers in each rental category  [Effect]: the total customers equals the sum of all frequencies\n[Causes]: frequencies are 1, 18, 12, 13, 0  [Effect]: total customers = 1 + 18 + 12 + 13 + 0 = 44",
+    "f_reasoning": "Step 1: Identify all frequency values from the table: 1, 18, 12, 13, 0.\n\nStep 2: Sum the frequencies: 1 + 18 + 12 + 13 + 0 = 44.\n\nFinal Answer: 44"
+  },
+  {
+    "f_question": "### Hammers sold\n\n| Day | Number of hammers |\n|---|---|\n| Thursday | 7 |\n| Friday | 6 |\n| Saturday | 6 |\n| Sunday | 9 |\n| Monday | 4 |\n| Tuesday | 2 |\n\n### Question\n\nA hardware store monitored how many hammers it sold in the past 6 days. What is the range of the numbers?",
+    "f_forward_reasoning": "The range is the difference between the maximum and minimum values. The maximum number of hammers sold is 9 (Sunday), and the minimum is 2 (Tuesday). Range = 9 - 2 = 7.",
+    "f_dag": "[Causes]: the table provides daily hammer sales  [Effect]: we can identify the maximum and minimum values\n[Causes]: the maximum value is 9 (Sunday), the minimum value is 2 (Tuesday)  [Effect]: range = 9 - 2 = 7",
+    "f_reasoning": "Step 1: Identify the maximum value from the table: 9 hammers (Sunday).\n\nStep 2: Identify the minimum value from the table: 2 hammers (Tuesday).\n\nStep 3: Calculate the range: 9 - 2 = 7.\n\nFinal Answer: 7"
+  },
+  {
+    "f_question": "### Menu items per restaurant\n\n| Stem | Leaf  |\n|---|---|\n| 3 | 0, 4, 7 |\n| 4 | 1, 2, 7, 8 |\n| 5 | 3, 4, 5 |\n| 6 | 1, 3, 8, 8, 9 |\n\n### Question\n\nA food critic counted the number of menu items at each restaurant in town. How many restaurants have fewer than 70 menu items?",
+    "f_forward_reasoning": "In a stem-and-leaf plot, each leaf represents one data point. Restaurants with fewer than 70 menu items correspond to stems 3, 4, 5, and 6. Counting the leaves: stem 3 has 3 leaves, stem 4 has 4 leaves, stem 5 has 3 leaves, stem 6 has 5 leaves. Total = 3 + 4 + 3 + 5 = 15.",
+    "f_dag": "[Causes]: fewer than 70 means stems 3, 4, 5, and 6  [Effect]: we need to count all leaves in those stems\n[Causes]: stem 3 has 3 leaves, stem 4 has 4 leaves, stem 5 has 3 leaves, stem 6 has 5 leaves  [Effect]: total restaurants = 3 + 4 + 3 + 5 = 15",
+    "f_reasoning": "Step 1: Identify the relevant stems: fewer than 70 means stems 3, 4, 5, and 6.\n\nStep 2: Count the leaves in each relevant stem: stem 3 has 3, stem 4 has 4, stem 5 has 3, stem 6 has 5.\n\nStep 3: Sum the counts: 3 + 4 + 3 + 5 = 15.\n\nFinal Answer: 15"
+  },
+  {
+    "f_question": "### None\n\n| x | y |\n|---|---|\n| 9 | 17 |\n| 10 | 8 |\n| 11 | 4 |\n\n### Question\n\nThe table shows a function. Is the function linear or nonlinear?\n\n(A) linear\n(B) nonlinear",
+    "f_forward_reasoning": "A linear function has a constant rate of change. Calculate the rate of change between consecutive points: (8 - 17) / (10 - 9) = -9 and (4 - 8) / (11 - 10) = -4. Since -9 ≠ -4, the rate of change is not constant, so the function is nonlinear.",
+    "f_dag": "[Causes]: a linear function requires a constant rate of change  [Effect]: we need to check if the rate of change is constant between consecutive points\n[Causes]: rate of change from (9,17) to (10,8) is -9, rate from (10,8) to (11,4) is -4  [Effect]: the rates of change are not equal\n[Causes]: the rates of change are not equal  [Effect]: the function is nonlinear",
+    "f_reasoning": "Step 1: Calculate the rate of change between the first two points: (8 - 17) / (10 - 9) = -9.\n\nStep 2: Calculate the rate of change between the second and third points: (4 - 8) / (11 - 10) = -4.\n\nStep 3: Since -9 ≠ -4, the rate of change is not constant, therefore the function is nonlinear (B).\n\nFinal Answer: B"
+  },
+  {
+    "f_question": "### Swings\n\n| School | Number of swings |\n|---|---|\n| Jefferson Elementary | 4 |\n| Valley Elementary | 5 |\n| Boyd Elementary | 7 |\n| Canyon Elementary | 7 |\n| Sierra Elementary | 2 |\n\n### Question\n\nThe school district compared how many swings each elementary school has. What is the mean of the numbers?",
+    "f_forward_reasoning": "The mean is the sum of all values divided by the count. Sum = 4 + 5 + 7 + 7 + 2 = 25. Count = 5 schools. Mean = 25 / 5 = 5.",
+    "f_dag": "[Causes]: the table lists the number of swings at each school  [Effect]: we can compute the sum and count of values\n[Causes]: sum = 4 + 5 + 7 + 7 + 2 = 25, count = 5  [Effect]: mean = 25 / 5 = 5",
+    "f_reasoning": "Step 1: Sum all the values: 4 + 5 + 7 + 7 + 2 = 25.\n\nStep 2: Count the number of schools: 5.\n\nStep 3: Calculate the mean: 25 / 5 = 5.\n\nFinal Answer: 5"
+  },
+  {
+    "f_question": "### None\n\n| Column 1 | Column 2 | Column 3 |\n|---|---|---|\n|  | 0 siblings | 1 sibling |\n| Irresponsible | 1 | 5 |\n| Responsible | 3 | 2 |\n\n### Question\n\nA sociology teacher asked his students to complete a survey at the beginning of the year. One survey question asked, \"How responsible are you?\" Another question asked, \"How many siblings do you have?\" What is the probability that a randomly selected student is responsible and has 1 sibling? Simplify any fractions.",
+    "f_forward_reasoning": "The probability is the number of students who are responsible and have 1 sibling divided by the total number of students. From the table, responsible students with 1 sibling = 2. Total students = 1 + 5 + 3 + 2 = 11. Probability = 2/11, which is already in simplest form.",
+    "f_dag": "[Causes]: the two-way table shows the joint distribution of responsibility and sibling count  [Effect]: we can find the favorable count and total count\n[Causes]: responsible students with 1 sibling = 2  [Effect]: favorable outcomes = 2\n[Causes]: total students = 1 + 5 + 3 + 2 = 11  [Effect]: total possible outcomes = 11\n[Causes]: favorable outcomes = 2, total possible outcomes = 11  [Effect]: probability = 2/11",
+    "f_reasoning": "Step 1: Find the number of responsible students with 1 sibling from the table: 2.\n\nStep 2: Find the total number of students: 1 + 5 + 3 + 2 = 11.\n\nStep 3: Calculate the probability: 2/11. Since GCD(2, 11) = 1, the fraction is already simplified.\n\nFinal Answer: 2/11"
+  },
+  {
+    "f_question": "### Record obstacle course completion times\n\n| Year | Record time (minutes) |\n|---|---|\n| 2013 | 29 |\n| 2014 | 27 |\n| 2015 | 23 |\n| 2016 | 30 |\n| 2017 | 26 |\n\n### Question\n\nEach year, the campers at Darnel's summer camp try to set that summer's record for finishing the obstacle course as quickly as possible. According to the table, what was the rate of change between 2016 and 2017?",
+    "f_forward_reasoning": "The rate of change is the change in the dependent variable divided by the change in the independent variable. Change in time = 26 - 30 = -4 minutes. Change in year = 2017 - 2016 = 1 year. Rate of change = -4 / 1 = -4.",
+    "f_dag": "[Causes]: the table provides record times for each year  [Effect]: we can compute the change in time and change in year\n[Causes]: time in 2017 = 26, time in 2016 = 30  [Effect]: change in time = 26 - 30 = -4\n[Causes]: year 2017 - year 2016 = 1  [Effect]: change in year = 1\n[Causes]: change in time = -4, change in year = 1  [Effect]: rate of change = -4 / 1 = -4",
+    "f_reasoning": "Step 1: Identify the record times: 2016 = 30 minutes, 2017 = 26 minutes.\n\nStep 2: Calculate the change in time: 26 - 30 = -4 minutes.\n\nStep 3: Calculate the change in year: 2017 - 2016 = 1 year.\n\nStep 4: Calculate the rate of change: -4 / 1 = -4.\n\nFinal Answer: -4"
+  },
+  {
+    "f_question": "### x (pitchers) y (lemons)\n\n| Column 1 | Column 2 |\n|---|---|\n| 2 | 8 |\n| 3 | 12 |\n| 4 | 16 |\n| 5 | 20 |\n\n### Question\n\nTerrence likes to make lemonade using the lemons from his grandmother's trees. There is a proportional relationship between the number of pitchers of lemonade Terrence wants to make, x, and the number of lemons he needs, y. What is the constant of proportionality? Write your answer as a whole number or decimal.",
+    "f_forward_reasoning": "In a proportional relationship y = kx, the constant of proportionality k = y/x. Using any row: 8/2 = 4, 12/3 = 4, 16/4 = 4, 20/5 = 4. The constant is the same for all pairs, confirming k = 4.",
+    "f_dag": "[Causes]: a proportional relationship has the form y = kx  [Effect]: k can be found by dividing y by x for any data pair\n[Causes]: 8/2 = 4, 12/3 = 4, 16/4 = 4, 20/5 = 4  [Effect]: the ratio is constant at 4 for all pairs\n[Causes]: the ratio is constant at 4  [Effect]: the constant of proportionality is 4",
+    "f_reasoning": "Step 1: Use the first data pair to find k: k = y/x = 8/2 = 4.\n\nStep 2: Verify with other pairs: 12/3 = 4, 16/4 = 4, 20/5 = 4.\n\nStep 3: Since the ratio is constant across all pairs, the constant of proportionality is 4.\n\nFinal Answer: 4"
+  }
+]

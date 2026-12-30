@@ -1,0 +1,644 @@
+# 批量测试配置文件
+# 支持模型、数据集与提示模板的自由组合
+
+# 全局配置
+global_config:
+  # LoRA适配器基础路径
+  lora_base_path: "/workspace/legacy/adapters"
+  # 默认任务类型
+  default_task_type: "multi_task"
+  # LoRA最终目录名 best_checkpoint final
+  lora_final_dir: "final"
+  # LoRA路径拼接格式: {lora_base_path}/{model}/{dataset}/{task_type}/{lora_final_dir}
+
+# 模型资源池定义
+models:
+  gemma-7b-it:
+    model_name: "google/gemma-7b-it"
+    # lora_path: "/workspace/legacy/llama-factory/gemma-7b/lora"
+    # lora_path: "/workspace/legacy/unsloth_train/lora"
+    # lora_path: "/workspace/legacy/lora"
+    # 注释掉lora_path，使用global_config中的配置自动拼接
+    description: "Gemma 7B Instruct模型"
+    
+  mistral-7b-it:
+    model_name: "mistralai/Mistral-7B-Instruct-v0.3"
+    # lora_path: "/workspace/legacy/llama-factory/mistral-7b/lora"
+    # lora_path: "/workspace/legacy/unsloth_train/lora"
+    # 注释掉lora_path，使用global_config中的配置自动拼接
+    description: "Mistral 7B Instruct v0.3模型"
+    
+  llama-3-8b:
+    model_name: "meta-llama/Llama-3.1-8B-Instruct"
+    # lora_path: "/workspace/legacy/llama-factory/llama-3-8b/lora"
+    # 注释掉lora_path，使用global_config中的配置自动拼接
+    description: "Llama 3.1 8B Instruct模型"
+
+# 数据集资源池定义（可选，也可在场景中直接指定）
+datasets:
+  GSM8K_test:
+    file: "GSM8K_test.json"
+    description: "GSM8K数学推理测试集"
+
+  SQA_test:
+    file: "SQA_test.json"
+    description: "科学问答测试集"
+
+  MATH_test:
+    file: "MATH_test.json"
+    description: "MATH数学推理测试集"
+
+  TabMWP_test:
+    file: "TabMWP_test.json"
+    description: "TabMWP表格数学推理测试集"
+
+# 模板资源池定义（可选，也可在场景中直接指定）
+templates:
+  eval_lora:
+    file: "eval_lora_template.txt"
+    description: "LoRA评估模板，仅包含问题"
+    
+  generation:
+    file: "generation_template.txt"
+    description: "完整推理模板，包含few-shot示例"
+    
+  eval_zero_shot:
+    file: "eval_zero_shot_template.txt"
+    description: "零-shot评估模板，仅包含问题"
+    
+  eval_one_shot:
+    file: "eval_one_shot_template.txt"
+    description: "One-shot评估模板，包含一个示例"
+
+# 测试场景列表
+# 每个场景可以自由组合模型、数据集、模板
+# LoRA路径说明：
+#   - 如果指定了lora_path，则使用指定的路径
+#   - 如果未指定lora_path但use_lora=true，则自动拼接路径：
+#     {global_config.lora_base_path}/{model}/{dataset}/{task_type}/{global_config.lora_final_dir}
+#   - task_type默认使用global_config.default_task_type，也可在每个场景中单独指定
+test_scenarios:
+  # ========== Gemma 模型场景 ==========
+  # 场景1: Gemma + LoRA + eval_lora模板 + GSM8K (使用自动拼接路径)
+  - name: "gemma_lora_eval_gsm8k"
+    model: "gemma-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["GSM8K_test.json"]
+    description: "Gemma-7B + LoRA + eval_lora模板 + GSM8K数据集"
+    # LoRA路径将自动拼接为: /workspace/legacy/adapters/gemma-7b-it/GSM8K/multi_task/final
+  
+  # 场景2: Gemma + 无LoRA + generation模板 + GSM8K
+  - name: "gemma_no_lora_gen_gsm8k"
+    model: "gemma-7b-it"
+    template: "generation_template.txt"
+    use_lora: false
+    datasets: ["GSM8K_test.json"]
+    description: "Gemma-7B + 无LoRA + generation模板 + GSM8K数据集"
+  
+  # 场景3: Gemma + 无LoRA + zero-shot模板 + GSM8K
+  - name: "gemma_no_lora_zero_shot_gsm8k"
+    model: "gemma-7b-it"
+    template: "eval_zero_shot_template.txt"
+    use_lora: false
+    datasets: ["GSM8K_test.json"]
+    description: "Gemma-7B + 无LoRA + zero-shot模板 + GSM8K数据集"
+  
+  # 场景4: Gemma + 无LoRA + one-shot模板 + GSM8K
+  - name: "gemma_no_lora_one_shot_gsm8k"
+    model: "gemma-7b-it"
+    template: "eval_one_shot_template.txt"
+    use_lora: false
+    datasets: ["GSM8K_test.json"]
+    description: "Gemma-7B + 无LoRA + one-shot模板 + GSM8K数据集"
+
+  # ========== Gemma + SQA数据集场景 ==========
+  # 场景: Gemma + LoRA + eval_lora模板 + SQA
+  - name: "gemma_lora_eval_sqa"
+    model: "gemma-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["SQA_test.json"]
+    description: "Gemma-7B + LoRA + eval_lora模板 + SQA数据集"
+  
+  # 场景: Gemma + LoRA + reasoning模板 + SQA
+  - name: "gemma_lora_reasoning_sqa"
+    model: "gemma-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["SQA_test.json"]
+    description: "Gemma-7B + LoRA + reasoning模板 + SQA数据集"
+  
+  # 场景: Gemma + 无LoRA + generation模板 + SQA
+  - name: "gemma_no_lora_gen_sqa"
+    model: "gemma-7b-it"
+    template: "generation_template.txt"
+    use_lora: false
+    datasets: ["SQA_test.json"]
+    description: "Gemma-7B + 无LoRA + generation模板 + SQA数据集"
+  
+  # 场景: Gemma + 无LoRA + zero-shot模板 + SQA
+  - name: "gemma_no_lora_zero_shot_sqa"
+    model: "gemma-7b-it"
+    template: "eval_zero_shot_template.txt"
+    use_lora: false
+    datasets: ["SQA_test.json"]
+    description: "Gemma-7B + 无LoRA + zero-shot模板 + SQA数据集"
+  
+  # 场景: Gemma + 无LoRA + one-shot模板 + SQA
+  - name: "gemma_no_lora_one_shot_sqa"
+    model: "gemma-7b-it"
+    template: "eval_one_shot_template.txt"
+    use_lora: false
+    datasets: ["SQA_test.json"]
+    description: "Gemma-7B + 无LoRA + one-shot模板 + SQA数据集"
+
+  # ========== Gemma + MATH数据集场景 ==========
+  # 场景: Gemma + LoRA + eval_lora模板 + MATH
+  - name: "gemma_lora_eval_math"
+    model: "gemma-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["MATH_test.json"]
+    description: "Gemma-7B + LoRA + eval_lora模板 + MATH数据集"
+  
+  # 场景: Gemma + LoRA + reasoning模板 + MATH
+  - name: "gemma_lora_reasoning_math"
+    model: "gemma-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["MATH_test.json"]
+    description: "Gemma-7B + LoRA + reasoning模板 + MATH数据集"
+  
+  # 场景: Gemma + 无LoRA + generation模板 + MATH
+  - name: "gemma_no_lora_gen_math"
+    model: "gemma-7b-it"
+    template: "generation_template.txt"
+    use_lora: false
+    datasets: ["MATH_test.json"]
+    description: "Gemma-7B + 无LoRA + generation模板 + MATH数据集"
+  
+  # 场景: Gemma + 无LoRA + zero-shot模板 + MATH
+  - name: "gemma_no_lora_zero_shot_math"
+    model: "gemma-7b-it"
+    template: "eval_zero_shot_template.txt"
+    use_lora: false
+    datasets: ["MATH_test.json"]
+    description: "Gemma-7B + 无LoRA + zero-shot模板 + MATH数据集"
+  
+  # 场景: Gemma + 无LoRA + one-shot模板 + MATH
+  - name: "gemma_no_lora_one_shot_math"
+    model: "gemma-7b-it"
+    template: "eval_one_shot_template.txt"
+    use_lora: false
+    datasets: ["MATH_test.json"]
+    description: "Gemma-7B + 无LoRA + one-shot模板 + MATH数据集"
+
+  # ========== Gemma + Date数据集场景 ==========
+  # 场景: Gemma + LoRA + eval_lora模板 + Date
+  - name: "gemma_lora_eval_date"
+    model: "gemma-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["Date_test.json"]
+    description: "Gemma-7B + LoRA + eval_lora模板 + Date数据集"
+  
+  # 场景: Gemma + LoRA + reasoning模板 + Date
+  - name: "gemma_lora_reasoning_date"
+    model: "gemma-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["Date_test.json"]
+    description: "Gemma-7B + LoRA + reasoning模板 + Date数据集"
+  
+  # 场景: Gemma + 无LoRA + generation模板 + Date
+  - name: "gemma_no_lora_gen_date"
+    model: "gemma-7b-it"
+    template: "generation_template.txt"
+    use_lora: false
+    datasets: ["Date_test.json"]
+    description: "Gemma-7B + 无LoRA + generation模板 + Date数据集"
+  
+  # 场景: Gemma + 无LoRA + zero-shot模板 + Date
+  - name: "gemma_no_lora_zero_shot_date"
+    model: "gemma-7b-it"
+    template: "eval_zero_shot_template.txt"
+    use_lora: false
+    datasets: ["Date_test.json"]
+    description: "Gemma-7B + 无LoRA + zero-shot模板 + Date数据集"
+  
+  # 场景: Gemma + 无LoRA + one-shot模板 + Date
+  - name: "gemma_no_lora_one_shot_date"
+    model: "gemma-7b-it"
+    template: "eval_one_shot_template.txt"
+    use_lora: false
+    datasets: ["Date_test.json"]
+    description: "Gemma-7B + 无LoRA + one-shot模板 + Date数据集"
+
+  # ========== Gemma + CSQA数据集场景 ==========
+  # 场景: Gemma + LoRA + eval_lora模板 + CSQA
+  - name: "gemma_lora_eval_csqa"
+    model: "gemma-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["CSQA_test.json"]
+    description: "Gemma-7B + LoRA + eval_lora模板 + CSQA数据集"
+  
+  # 场景: Gemma + LoRA + reasoning模板 + CSQA
+  - name: "gemma_lora_reasoning_csqa"
+    model: "gemma-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["CSQA_test.json"]
+    description: "Gemma-7B + LoRA + reasoning模板 + CSQA数据集"
+  
+  # 场景: Gemma + 无LoRA + generation模板 + CSQA
+  - name: "gemma_no_lora_gen_csqa"
+    model: "gemma-7b-it"
+    template: "generation_template.txt"
+    use_lora: false
+    datasets: ["CSQA_test.json"]
+    description: "Gemma-7B + 无LoRA + generation模板 + CSQA数据集"
+  
+  # 场景: Gemma + 无LoRA + zero-shot模板 + CSQA
+  - name: "gemma_no_lora_zero_shot_csqa"
+    model: "gemma-7b-it"
+    template: "eval_zero_shot_template.txt"
+    use_lora: false
+    datasets: ["CSQA_test.json"]
+    description: "Gemma-7B + 无LoRA + zero-shot模板 + CSQA数据集"
+  
+  # 场景: Gemma + 无LoRA + one-shot模板 + CSQA
+  - name: "gemma_no_lora_one_shot_csqa"
+    model: "gemma-7b-it"
+    template: "eval_one_shot_template.txt"
+    use_lora: false
+    datasets: ["CSQA_test.json"]
+    description: "Gemma-7B + 无LoRA + one-shot模板 + CSQA数据集"
+
+  # ========== Gemma + ARC数据集场景 ==========
+  # 场景: Gemma + LoRA + eval_lora模板 + ARC
+  - name: "gemma_lora_eval_arc"
+    model: "gemma-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["ARC_test.json"]
+    description: "Gemma-7B + LoRA + eval_lora模板 + ARC数据集"
+  
+  # 场景: Gemma + LoRA + reasoning模板 + ARC
+  - name: "gemma_lora_reasoning_arc"
+    model: "gemma-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["ARC_test.json"]
+    description: "Gemma-7B + LoRA + reasoning模板 + ARC数据集"
+  
+  # 场景: Gemma + 无LoRA + generation模板 + ARC
+  - name: "gemma_no_lora_gen_arc"
+    model: "gemma-7b-it"
+    template: "generation_template.txt"
+    use_lora: false
+    datasets: ["ARC_test.json"]
+    description: "Gemma-7B + 无LoRA + generation模板 + ARC数据集"
+  
+  # 场景: Gemma + 无LoRA + zero-shot模板 + ARC
+  - name: "gemma_no_lora_zero_shot_arc"
+    model: "gemma-7b-it"
+    template: "eval_zero_shot_template.txt"
+    use_lora: false
+    datasets: ["ARC_test.json"]
+    description: "Gemma-7B + 无LoRA + zero-shot模板 + ARC数据集"
+  
+  # 场景: Gemma + 无LoRA + one-shot模板 + ARC
+  - name: "gemma_no_lora_one_shot_arc"
+    model: "gemma-7b-it"
+    template: "eval_one_shot_template.txt"
+    use_lora: false
+    datasets: ["ARC_test.json"]
+    description: "Gemma-7B + 无LoRA + one-shot模板 + ARC数据集"
+
+  # ========== Gemma + ANLI数据集场景 ==========
+  # 场景: Gemma + LoRA + eval_lora模板 + ANLI
+  - name: "gemma_lora_eval_anli"
+    model: "gemma-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["ANLI_test.json"]
+    description: "Gemma-7B + LoRA + eval_lora模板 + ANLI数据集"
+  
+  # 场景: Gemma + LoRA + reasoning模板 + ANLI
+  - name: "gemma_lora_reasoning_anli"
+    model: "gemma-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["ANLI_test.json"]
+    description: "Gemma-7B + LoRA + reasoning模板 + ANLI数据集"
+  
+  # 场景: Gemma + 无LoRA + generation模板 + ANLI
+  - name: "gemma_no_lora_gen_anli"
+    model: "gemma-7b-it"
+    template: "generation_template.txt"
+    use_lora: false
+    datasets: ["ANLI_test.json"]
+    description: "Gemma-7B + 无LoRA + generation模板 + ANLI数据集"
+  
+  # 场景: Gemma + 无LoRA + zero-shot模板 + ANLI
+  - name: "gemma_no_lora_zero_shot_anli"
+    model: "gemma-7b-it"
+    template: "eval_zero_shot_template.txt"
+    use_lora: false
+    datasets: ["ANLI_test.json"]
+    description: "Gemma-7B + 无LoRA + zero-shot模板 + ANLI数据集"
+  
+  # 场景: Gemma + 无LoRA + one-shot模板 + ANLI
+  - name: "gemma_no_lora_one_shot_anli"
+    model: "gemma-7b-it"
+    template: "eval_one_shot_template.txt"
+    use_lora: false
+    datasets: ["ANLI_test.json"]
+    description: "Gemma-7B + 无LoRA + one-shot模板 + ANLI数据集"
+
+  # ========== Gemma + TabMWP数据集场景 ==========
+  # 场景: Gemma + LoRA + eval_lora模板 + TabMWP
+  - name: "gemma_lora_eval_tabmwp"
+    model: "gemma-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["TabMWP_test.json"]
+    description: "Gemma-7B + LoRA + eval_lora模板 + TabMWP数据集"
+
+  # 场景: Gemma + LoRA + reasoning模板 + TabMWP
+  - name: "gemma_lora_reasoning_tabmwp"
+    model: "gemma-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["TabMWP_test.json"]
+    description: "Gemma-7B + LoRA + reasoning模板 + TabMWP数据集"
+
+  # 场景: Gemma + 无LoRA + generation模板 + TabMWP
+  - name: "gemma_no_lora_gen_tabmwp"
+    model: "gemma-7b-it"
+    template: "generation_template.txt"
+    use_lora: false
+    datasets: ["TabMWP_test.json"]
+    description: "Gemma-7B + 无LoRA + generation模板 + TabMWP数据集"
+
+  # 场景: Gemma + 无LoRA + zero-shot模板 + TabMWP
+  - name: "gemma_no_lora_zero_shot_tabmwp"
+    model: "gemma-7b-it"
+    template: "eval_zero_shot_template.txt"
+    use_lora: false
+    datasets: ["TabMWP_test.json"]
+    description: "Gemma-7B + 无LoRA + zero-shot模板 + TabMWP数据集"
+
+  # 场景: Gemma + 无LoRA + one-shot模板 + TabMWP
+  - name: "gemma_no_lora_one_shot_tabmwp"
+    model: "gemma-7b-it"
+    template: "eval_one_shot_template.txt"
+    use_lora: false
+    datasets: ["TabMWP_test.json"]
+    description: "Gemma-7B + 无LoRA + one-shot模板 + TabMWP数据集"
+
+  # ========== Reasoning 模型场景 ==========
+  # 场景12: Gemma + LoRA + reasoning模板 + GSM8K
+  - name: "gemma_lora_reasoning_gsm8k"
+    model: "gemma-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["GSM8K_test.json"]
+    description: "Gemma-7B + LoRA + reasoning模板 + GSM8K数据集"
+
+  # 场景13: Mistral + LoRA + reasoning模板 + GSM8K
+  - name: "mistral_lora_reasoning_gsm8k"
+    model: "mistral-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["GSM8K_test.json"]
+    description: "Mistral-7B + LoRA + reasoning模板 + GSM8K数据集"
+  
+  # ========== Mistral 模型场景 ==========
+  # 场景5: Mistral + LoRA + eval_lora模板 + GSM8K
+  - name: "mistral_lora_eval_gsm8k"
+    model: "mistral-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["GSM8K_test.json"]
+    description: "Mistral-7B + LoRA + eval_lora模板 + GSM8K数据集"
+  
+  # 场景6: Mistral + 无LoRA + generation模板 + GSM8K
+  - name: "mistral_no_lora_gen_gsm8k"
+    model: "mistral-7b-it"
+    template: "generation_template.txt"
+    use_lora: false
+    datasets: ["GSM8K_test.json"]
+    description: "Mistral-7B + 无LoRA + generation模板 + GSM8K数据集"
+  
+  # 场景7: Mistral + 无LoRA + zero-shot模板 + GSM8K
+  - name: "mistral_no_lora_zero_shot_gsm8k"
+    model: "mistral-7b-it"
+    template: "eval_zero_shot_template.txt"
+    use_lora: false
+    datasets: ["GSM8K_test.json"]
+    description: "Mistral-7B + 无LoRA + zero-shot模板 + GSM8K数据集"
+  
+  # 场景8: Mistral + 无LoRA + one-shot模板 + GSM8K
+  - name: "mistral_no_lora_one_shot_gsm8k"
+    model: "mistral-7b-it"
+    template: "eval_one_shot_template.txt"
+    use_lora: false
+    datasets: ["GSM8K_test.json"]
+    description: "Mistral-7B + 无LoRA + one-shot模板 + GSM8K数据集"
+
+  # ========== Mistral + ANLI数据集场景 ==========
+  # 场景: Mistral + LoRA + eval_lora模板 + ANLI
+  - name: "mistral_lora_eval_anli"
+    model: "mistral-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["ANLI_test.json"]
+    description: "Mistral-7B + LoRA + eval_lora模板 + ANLI数据集"
+  
+  # 场景: Mistral + LoRA + reasoning模板 + ANLI
+  - name: "mistral_lora_reasoning_anli"
+    model: "mistral-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["ANLI_test.json"]
+    description: "Mistral-7B + LoRA + reasoning模板 + ANLI数据集"
+
+  # ========== Mistral + ARC数据集场景 ==========
+  # 场景: Mistral + LoRA + eval_lora模板 + ARC
+  - name: "mistral_lora_eval_arc"
+    model: "mistral-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["ARC_test.json"]
+    description: "Mistral-7B + LoRA + eval_lora模板 + ARC数据集"
+  
+  # 场景: Mistral + LoRA + reasoning模板 + ARC
+  - name: "mistral_lora_reasoning_arc"
+    model: "mistral-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["ARC_test.json"]
+    description: "Mistral-7B + LoRA + reasoning模板 + ARC数据集"
+
+  # ========== Mistral + CSQA数据集场景 ==========
+  # 场景: Mistral + LoRA + eval_lora模板 + CSQA
+  - name: "mistral_lora_eval_csqa"
+    model: "mistral-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["CSQA_test.json"]
+    description: "Mistral-7B + LoRA + eval_lora模板 + CSQA数据集"
+  
+  # 场景: Mistral + LoRA + reasoning模板 + CSQA
+  - name: "mistral_lora_reasoning_csqa"
+    model: "mistral-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["CSQA_test.json"]
+    description: "Mistral-7B + LoRA + reasoning模板 + CSQA数据集"
+
+  # ========== Mistral + Date数据集场景 ==========
+  # 场景: Mistral + LoRA + eval_lora模板 + Date
+  - name: "mistral_lora_eval_date"
+    model: "mistral-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["Date_test.json"]
+    description: "Mistral-7B + LoRA + eval_lora模板 + Date数据集"
+  
+  # 场景: Mistral + LoRA + reasoning模板 + Date
+  - name: "mistral_lora_reasoning_date"
+    model: "mistral-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["Date_test.json"]
+    description: "Mistral-7B + LoRA + reasoning模板 + Date数据集"
+
+  # ========== Mistral + MATH数据集场景 ==========
+  # 场景: Mistral + LoRA + eval_lora模板 + MATH
+  - name: "mistral_lora_eval_math"
+    model: "mistral-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["MATH_test.json"]
+    description: "Mistral-7B + LoRA + eval_lora模板 + MATH数据集"
+  
+  # 场景: Mistral + LoRA + reasoning模板 + MATH
+  - name: "mistral_lora_reasoning_math"
+    model: "mistral-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["MATH_test.json"]
+    description: "Mistral-7B + LoRA + reasoning模板 + MATH数据集"
+
+  # ========== Mistral + SQA数据集场景 ==========
+  # 场景: Mistral + LoRA + eval_lora模板 + SQA
+  - name: "mistral_lora_eval_sqa"
+    model: "mistral-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["SQA_test.json"]
+    description: "Mistral-7B + LoRA + eval_lora模板 + SQA数据集"
+  
+  # 场景: Mistral + LoRA + reasoning模板 + SQA
+  - name: "mistral_lora_reasoning_sqa"
+    model: "mistral-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["SQA_test.json"]
+    description: "Mistral-7B + LoRA + reasoning模板 + SQA数据集"
+
+  # ========== Mistral + TabMWP数据集场景 ==========
+  # 场景: Mistral + LoRA + eval_lora模板 + TabMWP
+  - name: "mistral_lora_eval_tabmwp"
+    model: "mistral-7b-it"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["TabMWP_test.json"]
+    description: "Mistral-7B + LoRA + eval_lora模板 + TabMWP数据集"
+
+  # 场景: Mistral + LoRA + reasoning模板 + TabMWP
+  - name: "mistral_lora_reasoning_tabmwp"
+    model: "mistral-7b-it"
+    template: "reasoning_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["TabMWP_test.json"]
+    description: "Mistral-7B + LoRA + reasoning模板 + TabMWP数据集"
+
+  # ========== Llama 模型场景 ==========
+  # 场景9: Llama + LoRA + eval_lora模板 + GSM8K
+  - name: "llama_lora_eval_gsm8k"
+    model: "llama-3-8b"
+    template: "eval_lora_template.txt"
+    use_lora: true
+    task_type: "multi_task"
+    datasets: ["GSM8K_test.json"]
+    description: "Llama-3.1-8B + LoRA + eval_lora模板 + GSM8K数据集"
+  
+  # 场景10: Llama + 无LoRA + generation模板 + GSM8K
+  - name: "llama_no_lora_gen_gsm8k"
+    model: "llama-3-8b"
+    template: "generation_template.txt"
+    use_lora: false
+    datasets: ["GSM8K_test.json"]
+    description: "Llama-3.1-8B + 无LoRA + generation模板 + GSM8K数据集"
+  
+  # 场景11: Llama + 无LoRA + zero-shot模板 + GSM8K
+  - name: "llama_no_lora_zero_shot_gsm8k"
+    model: "llama-3-8b"
+    template: "eval_zero_shot_template.txt"
+    use_lora: false
+    datasets: ["GSM8K_test.json"]
+    description: "Llama-3.1-8B + 无LoRA + zero-shot模板 + GSM8K数据集"
+  
+  # 场景12: Llama + 无LoRA + one-shot模板 + GSM8K
+  - name: "llama_no_lora_one_shot_gsm8k"
+    model: "llama-3-8b"
+    template: "eval_one_shot_template.txt"
+    use_lora: false
+    datasets: ["GSM8K_test.json"]
+    description: "Llama-3.1-8B + 无LoRA + one-shot模板 + GSM8K数据集"
+
+  # ========== Reasoning 模型场景 ==========
+  # 场景13: Llama + 无LoRA + reasoning模板 + GSM8K
+  - name: "llama_no_lora_reasoning_gsm8k"
+    model: "llama-3-8b"
+    template: "reasoning_template.txt"
+    use_lora: false
+    datasets: ["GSM8K_test.json"]
+    description: "Llama-3.1-8B + 无LoRA + reasoning模板 + GSM8K数据集"

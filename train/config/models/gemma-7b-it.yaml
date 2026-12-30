@@ -1,0 +1,93 @@
+# 模型配置: gemma-7b-it
+# 每个注册的模型对应一个独立的训练配置文件
+
+model:
+  model_name: "google/gemma-7b-it"  # 相对 MODEL_ROOT（env DDST_MODEL_ROOT）；train.py 自动拼接绝对路径
+  max_seq_length: 2048
+  padding: "longest"  # padding策略: "longest"=动态padding, "max_length"=固定长度padding
+  load_in_4bit: true
+  dtype: "bfloat16"
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: "none"
+  use_gradient_checkpointing: true
+  use_rslora: false
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+training:
+  learning_rate: 5.0e-05
+  train_batch_size: 2
+  eval_batch_size: 2
+  seed: 42
+  gradient_accumulation_steps: 8
+  optimizer: "adamw_torch_fused"
+  optim_args: null
+  lr_scheduler_type: "cosine"
+  lr_scheduler_warmup_ratio: 0.1
+  num_epochs: 3.0
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  fp16: false
+  bf16: true
+  logging_steps: 10
+  save_steps: 200
+  eval_steps: 200
+  save_total_limit: 3
+
+train_mode: "multi_loss"  # 论文 task 2 输入 (q, G_fused)
+
+task_weights:  # 论文 Implementation Details: 0.35 / 0.35 / 0.30
+  - 0.35
+  - 0.35
+  - 0.30
+
+prompts:
+  user:
+    dag_prompt: "prompts/user/dag_prompt.md"
+    dag_reasoning_prompt: "prompts/user/dag_reasoning_prompt.md"
+    dag_reasoning_simple_prompt: "prompts/user/dag_reasoning_simple_prompt.md"
+    combined_prompt: "prompts/user/combined_prompt.md"
+    self_teacher_prompt: "prompts/user/self_teacher_prompt.md"
+  model:
+    dag_response: "prompts/model/dag_response.md"
+    dag_reasoning_response: "prompts/model/dag_reasoning_response.md"
+    combined_response: "prompts/model/combined_response.md"
+    self_teacher_response: "prompts/model/self_teacher_response.md"
+
+scheme_k:
+  high_weight: 2.5      # 方案K missing 对加权权重（gemma 能承受强加权）
+  lr: 2.5e-5            # Stage-2 续训 lr
+  kl_weight: 0.0        # KL 散度约束（0=关；gemma 一般不需要）
+
+resume:
+  enabled: false
+  checkpoint_dir: null
+
+mlflow:
+  enabled: false  # disabled for self-distillation experiment (avoids MLflow server timeout)
+  tracking_uri: "http://localhost:5000"
+  experiment_name: "causal_graph_reasoning"
+  run_name: null
+
+profiler:
+  enabled: true
+  output_dir: "workspace/logs/profiler"  # 相对路径（profiler 在 K 流程已禁用）
+  activities:
+    - "cpu"
+    - "cuda"
+  schedule:
+    wait: 1
+    warmup: 1
+    active: 3
+    repeat: 1
+  top_k_events: 20

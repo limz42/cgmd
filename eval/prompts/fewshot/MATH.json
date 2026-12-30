@@ -1,0 +1,16 @@
+[
+    {
+        "f_question": "What is the degree of the polynomial $(4 +5x^3 +100 +2\\pi x^4 + \\sqrt{10}x^4 +9)$?",
+        "f_forward_reasoning": "Here's how to determine the degree of the polynomial:\n\n1. **Identify the terms:** The polynomial consists of several terms: 4, 5x³, 100, 2πx⁴, √10x⁴, and 9.\n\n2. **Focus on the highest power of x:** The terms with the highest power of x are 2πx⁴ and √10x⁴. Both have a power of 4.\n\n3. **The degree is the highest power:** Since the highest power of x is 4, the degree of the polynomial is 4.",
+        "f_dag": "[Causes]: polynomial terms  [Effect]: highest power of x\n[Causes]: highest power of x  [Effect]: polynomial degree",
+        "f_reasoning": "Step 1: highest power of x\nReasoning: Based on causal relationship \"[Causes]: polynomial terms → [Effect]: highest power of x\". From the question, the polynomial terms are 4, 5x³, 100, 2πx⁴, √10x⁴, and 9. The powers of x in these terms are: 0, 3, 0, 4, 4, 0. The highest power is 4.\n\nStep 2: polynomial degree\nReasoning: Based on causal relationship \"[Causes]: highest power of x → [Effect]: polynomial degree\". From Step 1, highest power of x = 4. Therefore, the polynomial degree is 4.\n\nFinal Answer: 4",
+        "f_answer": "4"
+    },
+    {
+        "f_question": "Evaluate $\\left\\lceil3\\left(6-\\frac12\\right)\\right\\rceil$.",
+        "f_forward_reasoning": "Here's how we evaluate the expression:\n\n1. **Simplify inside the parentheses:** \n   $6 - \\frac{1}{2} = \\frac{12}{2} - \\frac{1}{2} = \\frac{11}{2}$\n\n2. **Multiply by 3:** \n   $3 \\left(\\frac{11}{2}\\right) = \\frac{33}{2} = 16.5$\n\n3. **Apply the ceiling function:** \n   $\\left\\lceil 16.5 \\right\\rceil = 17$\n\nThe answer is 17.",
+        "f_dag": "[Causes]: inner expression value  [Effect]: multiplication result\n[Causes]: multiplication result  [Effect]: ceiling function result",
+        "f_reasoning": "Step 1: multiplication result\nReasoning: Based on causal relationship \"[Causes]: inner expression value → [Effect]: multiplication result\". From the question, inner expression value = 6 - 1/2 = 11/2 = 5.5. Multiply by 3: 5.5 × 3 = 16.5\n\nStep 2: ceiling function result\nReasoning: Based on causal relationship \"[Causes]: multiplication result → [Effect]: ceiling function result\". From Step 1, multiplication result = 16.5. Apply ceiling function: ⌈16.5⌉ = 17\n\nFinal Answer: 17",
+        "f_answer": "17"
+    }
+]

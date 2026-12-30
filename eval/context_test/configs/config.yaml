@@ -1,0 +1,156 @@
+# 上下文测试主配置文件
+# 测试不同模板对模型推理结果的影响
+# 当脚本不指定任何参数时，执行此配置文件中指定的测试
+
+# 测试模式: "full" 全量测试 或 "flexible" 灵活测试
+mode: "full"
+
+
+# 全量测试配置
+# 遍历顺序：模型 → 数据集 → 模板
+# 当 mode="full" 时使用此配置
+full_test:
+  models:
+    - "gemma-7b-it"
+    # - "mistral-7b"
+    # - "qwen2.5-7b"
+  datasets:
+    # - "ANLI"
+    # - "Date"
+    # - "ARC"
+    - "SQA"
+    # - "MATH"
+    # - "GSM8K"
+    # - "CSQA" 
+  templates:
+    # - "zero_shot"
+    - "reasoning_few_shot"
+    # - "zero_shot_with_causal_graph"
+    # - "few_shot_with_causal_graph"
+
+# 数据采样配置
+data_sampling:
+  # 最大样本数量限制，null表示不限制
+  max_samples: 1024
+  # 抽取方式: "first" 取前max_samples个, "random" 随机抽取max_samples个
+  sample_method: "first"
+
+# 灵活测试配置
+# 指定特定的测试场景组合
+# 当 mode="flexible" 时使用此配置
+flexible_test:
+  scenarios:
+    - name: "gemma_gsm8k_zero_shot"
+      model: "gemma-7b-it"
+      dataset: "GSM8K"
+      template: "zero_shot"
+    - name: "gemma_gsm8k_few_shot"
+      model: "gemma-7b-it"
+      dataset: "GSM8K"
+      template: "reasoning_few_shot"
+    - name: "gemma_gsm8k_causal_graph"
+      model: "gemma-7b-it"
+      dataset: "GSM8K"
+      template: "zero_shot_with_causal_graph"
+    - name: "mistral_math_zero_shot"
+      model: "mistral-7b"
+      dataset: "MATH"
+      template: "zero_shot"
+    - name: "mistral_math_few_shot"
+      model: "mistral-7b"
+      dataset: "MATH"
+      template: "reasoning_few_shot"
+
+# 模型配置
+models:
+  model_base_path: "/workspace/models"
+  registered_models:
+    - name: "gemma-7b-it"
+      path: "google/gemma-7b-it"
+      description: "Gemma 7B Instruct模型"
+    - name: "mistral-7b"
+      path: "mistralai/Mistral-7B-Instruct-v0.3"
+      description: "Mistral 7B Instruct v0.3模型"
+    - name: "qwen2.5-7b"
+      path: "Qwen/Qwen2.5-7B-Instruct"
+      description: "Qwen2.5-7B Instruct模型"
+
+# 数据集配置
+datasets:
+  data_dir: "context_test/data"
+  registered_datasets:
+    - name: "GSM8K"
+      path: "GSM8K.json"
+      description: "GSM8K数学推理测试集"
+    - name: "MATH"
+      path: "MATH.json"
+      description: "MATH数学推理测试集"
+    - name: "CSQA"
+      path: "CSQA.json"
+      description: "常识推理测试集"
+    - name: "ARC"
+      path: "ARC.json"
+      description: "科学推理测试集"
+    - name: "ANLI"
+      path: "ANLI.json"
+      description: "自然语言推理测试集"
+    - name: "Date"
+      path: "Date.json"
+      description: "日期推理测试集"
+    - name: "SQA"
+      path: "SQA.json"
+      description: "策略问答测试集"
+
+# 模板配置
+templates:
+  template_dir: "context_test/templates"
+  registered_templates:
+    - name: "zero_shot"
+      path: "zero_shot.md"
+      description: "零样本推理模板"
+      requires_fewshot: false
+    - name: "reasoning_few_shot"
+      path: "reasoning_few_shot.md"
+      description: "少样本推理模板"
+      requires_fewshot: true
+      fewshot_helper: "reasoning_fewshot.md"
+    - name: "zero_shot_with_causal_graph"
+      path: "zero_shot_with_causal_graph.md"
+      description: "带因果图的零样本模板"
+      requires_fewshot: false
+    - name: "few_shot_with_causal_graph"
+      path: "few_shot_with_causal_graph.md"
+      description: "带因果图的少样本推理模板"
+      requires_fewshot: true
+      fewshot_helper: "causal_graph_fewshot.md"
+
+# Few-shot配置
+fewshot:
+  fewshot_dir: "context_test/data/fewshot"
+  default_k: 2
+
+# vLLM推理配置
+vllm:
+  temperature: 0.0
+  max_tokens: 2048
+  top_p: 1.0
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.4
+  max_model_len: 3000
+  inference_batch_size: 64
+  # 是否使用模型的chatML模板，true时将prompt包装为user消息并应用tokenizer的聊天模板
+  use_chat_template: true
+
+# LoRA配置
+lora:
+  use_lora: false
+  lora_path: ""
+
+# 输出配置
+output:
+  log_dir: "context_test/logs"
+  result_dir: "context_test/results"
+  checkpoint_interval: 16
+  log_level: "INFO"
+
+

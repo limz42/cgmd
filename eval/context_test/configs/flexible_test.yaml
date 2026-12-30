@@ -1,0 +1,25 @@
+# 灵活测试配置文件
+# 指定特定的测试场景组合
+
+flexible_test:
+  scenarios:
+    - name: "gemma_gsm8k_zero_shot"
+      model: "gemma-7b-it"
+      dataset: "GSM8K"
+      template: "zero_shot"
+    - name: "gemma_gsm8k_few_shot"
+      model: "gemma-7b-it"
+      dataset: "GSM8K"
+      template: "reasoning_few_shot"
+    - name: "gemma_gsm8k_causal_graph"
+      model: "gemma-7b-it"
+      dataset: "GSM8K"
+      template: "zero_shot_with_causal_graph"
+    - name: "mistral_math_zero_shot"
+      model: "mistral-7b"
+      dataset: "MATH"
+      template: "zero_shot"
+    - name: "mistral_math_few_shot"
+      model: "mistral-7b"
+      dataset: "MATH"
+      template: "reasoning_few_shot"

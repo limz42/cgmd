@@ -1,0 +1,17 @@
+# Dataset config: MATH_selfdistill_small
+# 1000 training-pool samples from MATH_fused.json; run_self_distill splits these
+# into A=500 and B=500. Evaluation uses eval/data/MATH_selfdistill_small_test.json
+# with 200 disjoint samples from the same training source.
+
+data:
+  input_file: "data/input/MATH_selfdistill_small.json"
+  preview_file: "data/output/MATH_selfdistill_small/preview.json"
+  stats_file: "data/output/MATH_selfdistill_small/training_stats.json"
+  preview_sample_count: 10
+  train_test_split: 0.95
+  batch_save_size: 16
+  train_samples: 1000
+  cache:
+    enabled: false
+    cache_dir: "data/cache"
+    force_rebuild: false

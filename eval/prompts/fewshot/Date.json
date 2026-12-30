@@ -1,0 +1,16 @@
+[
+    {
+        "f_question": "Yesterday was April 30, 2021. What is the date today in MM/DD/YYYY? (A) 06/12/2021 (B) 05/01/2021 (C) 05/09/2021 (D) 04/29/2021 (E) 02/23/2021 (F) 03/11/2021.",
+        "f_forward_reasoning": "Here's the reasoning:\n\n* **Start with the given date:** April 30, 2021\n* **Next day:** Since yesterday was April 30th, today is May 1st, 2021.\n* **Format:** The requested format is MM/DD/YYYY.\n\nTherefore, the date today is 05/01/2021.",
+        "f_dag": "[Causes]: yesterday's date, calendar rules  [Effect]: today's date\n[Causes]: today's date, format requirements  [Effect]: formatted date",
+        "f_reasoning": "Step 1: today's date\nReasoning: Based on causal relationship \"[Causes]: yesterday's date, calendar rules → [Effect]: today's date\". From the question, yesterday's date = April 30, 2021. April has 30 days, so the next day is May 1, 2021.\n\nStep 2: formatted date\nReasoning: Based on causal relationship \"[Causes]: today's date, format requirements → [Effect]: formatted date\". From Step 1, today's date = May 1, 2021. In MM/DD/YYYY format: 05/01/2021.\n\nFinal Answer: B",
+        "f_answer": "B"
+    },
+    {
+        "f_question": "Yesterday was April 30, 2021. What is the date tomorrow in MM/DD/YYYY? (A) 05/01/2021 (B) 04/29/2021 (C) 03/14/2021 (D) 05/02/2021 (E) 05/02/1960 (F) 04/11/2021.",
+        "f_forward_reasoning": "Here is the step-by-step solution:\n\n1. **Yesterday** was April 30, 2021.\n2. **Today** is May 1, 2021 (April has 30 days).\n3. **Tomorrow** is May 2, 2021.\n4. In MM/DD/YYYY format, May 2, 2021 is 05/02/2021.",
+        "f_dag": "[Causes]: yesterday's date, calendar rules  [Effect]: today's date\n[Causes]: today's date, calendar rules  [Effect]: tomorrow's date\n[Causes]: tomorrow's date, format requirements  [Effect]: formatted date",
+        "f_reasoning": "Step 1: today's date\nReasoning: Based on causal relationship \"[Causes]: yesterday's date, calendar rules → [Effect]: today's date\". From the question, yesterday's date = April 30, 2021. April has 30 days, so today is May 1, 2021.\n\nStep 2: tomorrow's date\nReasoning: Based on causal relationship \"[Causes]: today's date, calendar rules → [Effect]: tomorrow's date\". From Step 1, today's date = May 1, 2021. Tomorrow is May 2, 2021.\n\nStep 3: formatted date\nReasoning: Based on causal relationship \"[Causes]: tomorrow's date, format requirements → [Effect]: formatted date\". From Step 2, tomorrow's date = May 2, 2021. In MM/DD/YYYY format: 05/02/2021.\n\nFinal Answer: D",
+        "f_answer": "D"
+    }
+]

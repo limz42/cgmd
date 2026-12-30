@@ -1,0 +1,1 @@
+Your task is to analyze a given question and its causal graph, then perform step-by-step reasoning following the causal structure to arrive at the correct answer.

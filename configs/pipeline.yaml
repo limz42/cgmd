@@ -1,0 +1,241 @@
+# =====================================================================
+# Unified pipeline config for ddst-dag-distill
+# =====================================================================
+# Drives run.py (the unified launcher at repo root). Defines:
+#   - which stages run and in what order
+#   - which venv / entry / cwd each stage uses
+#   - model + dataset selection per stage
+#   - data wiring (how one stage's output feeds the next)
+#
+# Each stage can also be launched independently:
+#   python run.py --stages data_generate
+#   python run.py --stages train --dataset GSM8K_smoke
+#   python run.py --stages eval --dataset GSM8K_smoke --lora-path <dir>
+#
+# Original subproject logic is untouched — this file only orchestrates
+# existing entry points via subprocess with the right cwd/venv/config.
+# =====================================================================
+
+run:
+  # Ordered stages. Subset of [data_generate, fusion, refine, train, dmasw, eval].
+  # Default flow: data_generate → fusion → train → eval.
+  # `dmasw` is the CGMD dependency-missing-aware sparse weighting stage (paper
+  # Eq. 9-14): sample student graphs from the stage-1 adapter, judge missing
+  # fused causal pairs, then continue training from θ0 with sparse weights +
+  # KL anchoring. Enable with `--stages data_generate fusion train dmasw eval`
+  # or `--stages dmasw` when stage-1 adapters already exist.
+  # refine is DECOUPLED: it is an optional standalone tool (scripts/error_aware_refine.py)
+  # that can be invoked via `--stages data_generate fusion refine train eval` when needed.
+  # Ablation experiments (2026-06-29) showed refine has no positive effect in either
+  # conservative-note or generative mode; it is kept as an opt-in research tool.
+  stages: [data_generate, fusion, train, eval]
+  stop_on_error: true
+  # Per-stage python interpreter (resolved against repo root). Mapped to the
+  # uv venvs created for this project:
+  #   .venv-infer  -> vllm 0.23 (data-generate + eval + dmasw sampling/judging)
+  #   .venv-train  -> llamafactory 0.9.5 (train)
+  venvs:
+    data_generate: .venv-infer/bin/python
+    fusion: .venv-infer/bin/python
+    refine: .venv/bin/python
+    train: .venv-train/bin/python
+    dmasw: .venv-infer/bin/python
+    eval: .venv-infer/bin/python
+
+# ---------------------------------------------------------------------
+# Global selection (overridable via CLI: --dataset, --model)
+# ---------------------------------------------------------------------
+dataset:
+  name: GSM8K_smoke                       # drives output dir names across all stages
+  # data-generate source: a 10-sample preview file. The launcher stages this
+  # into an isolated input dir as <name>.json so dataset naming stays consistent.
+  data_generate_source: data-generate/data/test/GSM8K_preview_10.json
+  # eval uses an independent test set (defaults to {dataset}_test.json).
+  # eval_dataset_file: GSM8K_test.json  # uncomment to override
+
+model:
+  # train: a registry key (must exist in configs/train/registry.yaml -> models)
+  train_registry_model: gemma-7b-it
+  # eval: vLLM model name = model_base_path + model_name. Must match the base
+  # model the LoRA was trained on.
+  eval:
+    model_base_path: /workspace/models
+    model_name: google/gemma-7b-it
+
+# ---------------------------------------------------------------------
+# Per-stage config + args
+# ---------------------------------------------------------------------
+stages:
+  data_generate:
+    cwd: data-generate
+    entry: main.py
+    config: configs/data_generate.yaml
+    args:
+      mode: restart
+      stage: [pos_generate, sft_build]    # SFT chain only (skip neg/dpo)
+    # Deep-merged into the base config → written to a temp config used at run
+    # time. Original configs/data_generate.yaml is NOT modified.
+    overrides:
+      model:
+        generator_model_names: ["Qwen/Qwen3.5-4B"]   # single generator (fast smoke)
+        validator_model_name: "Qwen/Qwen3.5-4B"
+      processing:
+        batch_size: 8
+        max_iterations: 2
+        save_frequency: 8
+      gpu:
+        default_utilization: 0.4
+    # vllm env: flashinfer sampler JIT fails (system nvcc 11.7 vs torch cu130);
+    # disabling it lets vllm fall back to the native sampler.
+    env:
+      VLLM_USE_FLASHINFER_SAMPLER: "0"
+
+  train:
+    cwd: train
+    entry: train.py
+    base_config: configs/train/base.yaml
+    registry: configs/train/registry.yaml
+    args:
+      model: gemma-7b-it
+      dataset: GSM8K_smoke                # registered non-destructive dataset
+      num_epochs: null  # null = use model config default (3.0)
+      train_samples: null  # null = use dataset config limit (3000 for MATH)
+      no_gpu_fallback: true
+
+  # ---------------------------------------------------------------------
+  # DMASW: Dependency-Missing-Aware Sparse Weighting (paper Eq. 9-14)
+  # ---------------------------------------------------------------------
+  # Three sub-steps, all config-driven:
+  #   sample : greedy-decode Ĝ from the stage-1 adapter (θ0)
+  #   judge  : per causal-pair coverage judgment -> missing_pairs.json
+  #   train  : continue from θ0 with missing spans × w_focus, cap ρ, optional KL
+  dmasw:
+    cwd: .
+    venv: .venv-infer/bin/python
+    # vLLM base model for sampling: defaults to model.eval.model_name.
+    model_name: null
+    sample:
+      entry: scripts/jlight_sample.py
+      template: eval/prompts/eval_lora_template.txt
+      nqs: 500            # number of training questions to sample (null = all)
+      gpu_mem: 0.5
+      max_model_len: 4096
+    judge:
+      entry: scripts/schemeK_judge.py
+      # Paper implementation details: the DMASW discriminator is Qwen3.5-4B.
+      model: "Qwen/Qwen3.5-4B"
+      gpu_mem: 0.45
+      max_model_len: 4096
+      limit: 0            # 0 = judge all sampled questions
+    train:
+      cwd: train
+      entry: train.py
+      base_config: configs/train/base.yaml
+      registry: configs/train/registry.yaml
+      args:
+        num_epochs: 1     # Stage-2 is a short continuation from θ0
+        train_samples: null
+        cap: 0.25         # paper Eq. (13): ρ = 25% of assistant target chars
+        no_gpu_fallback: true
+    # Stage-2 hyper-parameters. Per-model w_focus/lr/kl_weight in
+    # train/config/models/*.yaml `scheme_k` still take precedence when a field
+    # is set to null here (train.py only falls back to the model yaml).
+    scheme_k:
+      high_weight: null   # null -> model yaml (gemma 2.5 / mistral 1.5)
+      lr: null            # null -> model yaml
+      kl_weight: 0.06     # paper: β_KL = 0.06
+      kl_anchor: true     # anchor to the stage-1 adapter θ0
+    output:
+      sampled: "workspace/dmasw/{dataset}/{model}/sampled.json"
+      missing: "workspace/dmasw/{dataset}/{model}/missing_pairs.json"
+      adapter: "train/adapters/{model}/{dataset}/dmasw/final"
+      log_dir: "workspace/dmasw/{dataset}/{model}"
+    env:
+      VLLM_USE_FLASHINFER_SAMPLER: "0"
+
+  fusion:
+    cwd: data-generate/fusion
+    entry: main.py
+    config: configs/fusion.yaml
+    output_dir: data-generate/fusion/data/output
+    args:
+      mode: restart
+    overrides:
+      model:
+        fusion_model_name: "Qwen/Qwen3.5-4B"
+        temperature: 0.2
+        max_tokens: 1024
+        max_model_len: 4096
+      processing:
+        batch_size: 4
+        fewshot_num: 1
+        save_frequency: 4
+      gpu:
+        default_utilization: 0.4
+    env:
+      VLLM_USE_FLASHINFER_SAMPLER: "0"
+
+  # -------------------------------------------------------------------
+  # OPTIONAL — refine stage (decoupled from default pipeline)
+  # -------------------------------------------------------------------
+  # scripts/error_aware_refine.py is a standalone tool. To use it in the
+  # pipeline, add `refine` to run.stages and provide eval_results.
+  # Modes: error_aware (append note), generative (vLLM regenerate reasoning),
+  #        passthrough (no-op copy).
+  # For generative mode, change venvs.refine to .venv-infer/bin/python and
+  # add model_path/gpu_memory_utilization/max_model_len/batch_size to args.
+  refine:
+    cwd: .
+    entry: scripts/error_aware_refine.py
+    output: workspace/refined/{dataset}.json
+    args:
+      eval_results: null
+      mode: error_aware
+      on_missing: passthrough
+      max_refinements: null
+
+  eval:
+    cwd: eval
+    entry: src/evaluate.py
+    config: configs/eval/config.yaml
+    args:
+      datasets: [GSM8K_test.json]
+      max_samples: 300
+      use_lora: true
+      temperature: 0.0
+      max_tokens: 2048
+      gpu_memory_utilization: 0.5
+      max_model_len: 4096
+    env:
+      VLLM_USE_FLASHINFER_SAMPLER: "0"
+    # lora_path is injected automatically by data_flow.train_to_eval below.
+
+# ---------------------------------------------------------------------
+# Data wiring between stages
+# ---------------------------------------------------------------------
+data_flow:
+  # data-generate/fusion -> train: train's validate_sample requires
+  # `positive` as a DICT. Optional fusion output is wired by run.py.
+  # (refine output, if produced, takes priority over fusion — see run.py
+  # _first_existing_nonempty fallback chain. Refine is opt-in only.)
+  data_generate_to_train:
+    source: "data-generate/data/output/{dataset}/pos_generate/final_dataset.json"
+    target: "train/data/input/{dataset}.json"
+    transform: prefer_fused_positive
+
+  fusion:
+    source: "data-generate/data/output/{dataset}/pos_generate/final_dataset.json"
+
+  # OPTIONAL — only used when refine stage is explicitly included.
+  refine:
+    source: "data-generate/fusion/data/output/{dataset}_fused.json"
+
+  # train -> eval: trained LoRA adapter dir becomes eval's lora_path.
+  # train_mode default = multi_task (see configs/train/base.yaml).
+  # dmasw_lora_path is used when the `dmasw` stage ran (stage-2 adapter).
+  train_to_eval:
+    lora_path: "train/adapters/{train_model}/{dataset}/{train_mode}/final"
+    train_mode: multi_task
+    dmasw_lora_path: "train/adapters/{train_model}/{dataset}/dmasw/final"
+    # eval-only runs: prefer the stage-2 (DMASW) adapter when it exists.
+    prefer_dmasw: false

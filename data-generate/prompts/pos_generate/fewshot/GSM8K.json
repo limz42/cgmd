@@ -1,0 +1,68 @@
+[
+  {
+    "f_question": "A store sells apples for $2 each and oranges for $3 each. If a customer buys 5 apples and 3 oranges, how much does the customer spend in total?",
+    "f_forward_reasoning": "To find the total cost, we need to calculate the cost of apples and oranges separately, then add them together.\n- Cost of apples = 5 apples × $2/apple = $10\n- Cost of oranges = 3 oranges × $3/orange = $9\n- Total cost = $10 + $9 = $19",
+    "f_dag": "[Causes]: unit price of apples, quantity of apples purchased  [Effect]: total cost of apples\n[Causes]: unit price of oranges, quantity of oranges purchased  [Effect]: total cost of oranges\n[Causes]: total cost of apples, total cost of oranges  [Effect]: total spending amount",
+    "f_reasoning": "Step 1: The unit price of apples is $2, and the quantity of apples purchased is 5, therefore the total cost of apples is 5 × 2 = $10.\n\nStep 2: The unit price of oranges is $3, and the quantity of oranges purchased is 3, therefore the total cost of oranges is 3 × 3 = $9.\n\nStep 3: The total cost of apples is $10, and the total cost of oranges is $9, therefore the total spending amount is $10 + $9 = $19.\n\nFinal Answer: 19"
+  },
+  {
+    "f_question": "Steve is building a bench for the playground and needs 6 lengths of wood that measure 4 feet and 2 lengths of wood that measure 2 feet. How many feet of wood does Steve need to buy?",
+    "f_forward_reasoning": "Steve needs two types of wood: 6 pieces of 4-foot wood and 2 pieces of 2-foot wood. The total wood from the 4-foot pieces is 6 times 4, which equals 24 feet. The total wood from the 2-foot pieces is 2 times 2, which equals 4 feet. Adding these together gives the total feet of wood Steve needs to buy.",
+    "f_dag": "[Causes]: num_4ft_lengths, length_per_4ft  [Effect]: total_4ft_wood\n[Causes]: num_2ft_lengths, length_per_2ft  [Effect]: total_2ft_wood\n[Causes]: total_4ft_wood, total_2ft_wood  [Effect]: total_feet_needed",
+    "f_reasoning": "Step 1: Calculate the total feet from 4-foot lengths: 6 * 4 = 24 feet.\nStep 2: Calculate the total feet from 2-foot lengths: 2 * 2 = 4 feet.\nStep 3: Add both totals to get the overall feet needed: 24 + 4 = 28 feet.\nFinal Answer: 28"
+  },
+  {
+    "f_question": "Cassie is trimming her pet's nails. She has four dogs and eight parrots. Each dog has four nails on each foot, and each parrot has three claws on each leg, except for one parrot who has an extra toe. How many nails does Cassie need to cut?",
+    "f_forward_reasoning": "Each dog has 4 nails per foot and 4 feet, giving 16 nails per dog. With 4 dogs, that totals 64 dog nails. Each normal parrot has 3 claws per leg and 2 legs, giving 6 claws per parrot. Seven normal parrots contribute 42 claws, while the one special parrot has 6 plus 1 extra toe, giving 7 claws. The total is the sum of all dog nails and parrot claws.",
+    "f_dag": "[Causes]: num_dogs, nails_per_dog_foot, num_dog_feet  [Effect]: nails_per_dog\n[Causes]: num_dogs, nails_per_dog  [Effect]: total_dog_nails\n[Causes]: num_normal_parrots, claws_per_parrot_leg, num_parrot_legs  [Effect]: total_normal_parrot_claws\n[Causes]: claws_per_parrot_leg, num_parrot_legs, extra_toe  [Effect]: special_parrot_claws\n[Causes]: total_dog_nails, total_normal_parrot_claws, special_parrot_claws  [Effect]: total_nails",
+    "f_reasoning": "Step 1: Calculate nails per dog: 4 nails/foot * 4 feet = 16 nails per dog.\nStep 2: Calculate total dog nails: 4 dogs * 16 nails/dog = 64 nails.\nStep 3: Calculate claws per normal parrot: 3 claws/leg * 2 legs = 6 claws per parrot.\nStep 4: Calculate total normal parrot claws: 7 parrots * 6 claws/parrot = 42 claws.\nStep 5: Calculate special parrot claws: 3 * 2 + 1 = 7 claws.\nStep 6: Sum all nails: 64 + 42 + 7 = 113.\nFinal Answer: 113"
+  },
+  {
+    "f_question": "Tony lifts weights as a form of exercise. He can lift 90 pounds with one arm in the exercise known as \"the curl.\" In an exercise known as \"the military press,\" he can lift over his head twice the weight that he can curl. His favorite exercise is known as \"the squat\" and he can squat 5 times the weight that he can lift in the military press. How much weight, in pounds, can Tony lift in the squat exercise?",
+    "f_forward_reasoning": "Tony can curl 90 pounds. The military press weight is twice the curl weight, which is 180 pounds. The squat weight is 5 times the military press weight, which is 900 pounds. Each exercise builds on the previous one's weight through a multiplicative chain.",
+    "f_dag": "[Causes]: curl_weight  [Effect]: military_press_weight\n[Causes]: military_press_weight  [Effect]: squat_weight",
+    "f_reasoning": "Step 1: Determine the military press weight: 2 * 90 = 180 pounds.\nStep 2: Determine the squat weight: 5 * 180 = 900 pounds.\nFinal Answer: 900"
+  },
+  {
+    "f_question": "John buys 4 pounds of beef. He uses all but 1 pound in soup. He uses twice as many pounds of vegetables as beef. How many pounds of vegetables did he use?",
+    "f_forward_reasoning": "John bought 4 pounds of beef but used all but 1 pound in soup, meaning he used 3 pounds of beef in the soup. Since he uses twice as many pounds of vegetables as beef, the vegetable weight is 2 times 3, which equals 6 pounds. The key is to first determine how much beef was actually used.",
+    "f_dag": "[Causes]: total_beef, beef_not_used  [Effect]: beef_used_in_soup\n[Causes]: beef_used_in_soup, vegetable_multiplier  [Effect]: vegetable_pounds",
+    "f_reasoning": "Step 1: Calculate the beef used in soup: 4 - 1 = 3 pounds.\nStep 2: Calculate the pounds of vegetables used: 2 * 3 = 6 pounds.\nFinal Answer: 6"
+  },
+  {
+    "f_question": "Lee mows one lawn and charges $33. Last week he mowed 16 lawns and three customers each gave him a $10 tip. How many dollars did Lee earn mowing lawns last week?",
+    "f_forward_reasoning": "Lee charges $33 per lawn and mowed 16 lawns, earning $528 from mowing alone. Three customers each gave a $10 tip, adding $30 in tips. His total earnings are the sum of mowing revenue and tips, which equals $558.",
+    "f_dag": "[Causes]: price_per_lawn, num_lawns  [Effect]: mowing_revenue\n[Causes]: num_tipping_customers, tip_per_customer  [Effect]: total_tips\n[Causes]: mowing_revenue, total_tips  [Effect]: total_earnings",
+    "f_reasoning": "Step 1: Calculate mowing revenue: 33 * 16 = 528 dollars.\nStep 2: Calculate total tips: 3 * 10 = 30 dollars.\nStep 3: Calculate total earnings: 528 + 30 = 558 dollars.\nFinal Answer: 558"
+  },
+  {
+    "f_question": "Ragnar is a woodchopper. He can get 3 blocks of wood for every tree he cuts. If Ragnar chops 2 trees every day, how many blocks of woods does he get after 5 days?",
+    "f_forward_reasoning": "Each tree yields 3 blocks of wood, and Ragnar chops 2 trees per day, so he gets 6 blocks per day. Over 5 days, the total blocks equal 6 times 5, which is 30. The calculation chains the per-tree yield, daily tree count, and number of days together.",
+    "f_dag": "[Causes]: blocks_per_tree, trees_per_day  [Effect]: blocks_per_day\n[Causes]: blocks_per_day, num_days  [Effect]: total_blocks",
+    "f_reasoning": "Step 1: Calculate blocks per day: 3 * 2 = 6 blocks/day.\nStep 2: Calculate total blocks after 5 days: 6 * 5 = 30 blocks.\nFinal Answer: 30"
+  },
+  {
+    "f_question": "Otto's local kitchen supply store charges $5.00 for the first knife that you need sharpened. They charge $4.00 for the next 3 knives and $3.00 for any knife after that. If Otto has 9 knives that need to be sharpened, how much will it cost to sharpen his knives?",
+    "f_forward_reasoning": "The pricing is tiered: $5 for the first knife, $4 each for the next 3 knives (knives 2-4), and $3 each for any remaining knives (knives 5-9, which is 5 knives). The total cost is the sum across all three pricing tiers: $5 plus $12 plus $15, which equals $32.",
+    "f_dag": "[Causes]: first_knife_price  [Effect]: tier1_cost\n[Causes]: tier2_knife_count, tier2_price_per_knife  [Effect]: tier2_cost\n[Causes]: total_knives, tier1_knife_count, tier2_knife_count, tier3_price_per_knife  [Effect]: tier3_knife_count\n[Causes]: tier3_knife_count, tier3_price_per_knife  [Effect]: tier3_cost\n[Causes]: tier1_cost, tier2_cost, tier3_cost  [Effect]: total_cost",
+    "f_reasoning": "Step 1: Calculate tier 1 cost (first knife): 1 * 5 = 5 dollars.\nStep 2: Calculate tier 2 cost (next 3 knives): 3 * 4 = 12 dollars.\nStep 3: Calculate tier 3 knife count: 9 - 1 - 3 = 5 knives.\nStep 4: Calculate tier 3 cost: 5 * 3 = 15 dollars.\nStep 5: Calculate total cost: 5 + 12 + 15 = 32 dollars.\nFinal Answer: 32"
+  },
+  {
+    "f_question": "Patricia is making a highlight film about her basketball team. She recorded video of every player and plans to put it all together in a longer movie. She has 130 seconds of the point guard, 145 seconds of the shooting guard, 85 seconds of the small forward, 60 seconds of the power forward, and 180 seconds of the center. How on average, how many minutes does each player get?",
+    "f_forward_reasoning": "The total video duration is the sum of all five players' seconds: 130 + 145 + 85 + 60 + 180 = 600 seconds. The average per player in seconds is 600 divided by 5, which is 120 seconds. Converting to minutes by dividing by 60 gives 2 minutes per player.",
+    "f_dag": "[Causes]: pg_seconds, sg_seconds, sf_seconds, pf_seconds, c_seconds  [Effect]: total_seconds\n[Causes]: total_seconds, num_players  [Effect]: avg_seconds_per_player\n[Causes]: avg_seconds_per_player, seconds_per_minute  [Effect]: avg_minutes_per_player",
+    "f_reasoning": "Step 1: Calculate total seconds: 130 + 145 + 85 + 60 + 180 = 600 seconds.\nStep 2: Calculate average seconds per player: 600 / 5 = 120 seconds.\nStep 3: Convert to minutes: 120 / 60 = 2 minutes.\nFinal Answer: 2"
+  },
+  {
+    "f_question": "The population of Mojave was 4000 a decade ago. If the town's population has increased three times, and the population analysis firm predicts that it will increase by 40% after five years, how many people will be in Mojave in five years?",
+    "f_forward_reasoning": "The original population of 4000 has tripled to 12000. A further 40% increase on 12000 adds 4800 people, resulting in a projected population of 16800 in five years. The calculation involves a multiplicative increase followed by a percentage increase.",
+    "f_dag": "[Causes]: original_population, increase_factor  [Effect]: current_population\n[Causes]: current_population, future_increase_rate  [Effect]: future_population_increase\n[Causes]: current_population, future_population_increase  [Effect]: future_population",
+    "f_reasoning": "Step 1: Calculate current population after tripling: 4000 * 3 = 12000.\nStep 2: Calculate the future population increase: 12000 * 0.40 = 4800.\nStep 3: Calculate the future population: 12000 + 4800 = 16800.\nFinal Answer: 16800"
+  },
+  {
+    "f_question": "Trent cries 2 tears for every three onions he chops. He needs to chop 4 onions per pot of soup. If he's making 6 pots of soup, how many tears does he cry?",
+    "f_forward_reasoning": "Trent chops 4 onions per pot for 6 pots, totaling 24 onions. At a rate of 2 tears per 3 onions, the number of tears is 24 divided by 3 times 2, which equals 16 tears. The calculation chains the per-pot onion count, number of pots, and the tear-to-onion ratio.",
+    "f_dag": "[Causes]: onions_per_pot, num_pots  [Effect]: total_onions\n[Causes]: total_onions, onions_per_tear_unit, tears_per_unit  [Effect]: total_tears",
+    "f_reasoning": "Step 1: Calculate total onions chopped: 4 * 6 = 24 onions.\nStep 2: Calculate total tears: (24 / 3) * 2 = 8 * 2 = 16 tears.\nFinal Answer: 16"
+  }
+]

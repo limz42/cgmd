@@ -1,0 +1,51 @@
+root ::= reasoning "\n\nFinal Answer: " answer
+
+reasoning ::= "## Reasoning:\n" steps20
+
+step1 ::= "- " text_line
+step2 ::= "\n- " text_line
+step3 ::= "\n- " text_line
+step4 ::= "\n- " text_line
+step5 ::= "\n- " text_line
+step6 ::= "\n- " text_line
+step7 ::= "\n- " text_line
+step8 ::= "\n- " text_line
+step9 ::= "\n- " text_line
+step10 ::= "\n- " text_line
+step11 ::= "\n- " text_line
+step12 ::= "\n- " text_line
+step13 ::= "\n- " text_line
+step14 ::= "\n- " text_line
+step15 ::= "\n- " text_line
+step16 ::= "\n- " text_line
+step17 ::= "\n- " text_line
+step18 ::= "\n- " text_line
+step19 ::= "\n- " text_line
+step20 ::= "\n- " text_line
+
+steps20 ::= step1
+         | step1 step2
+         | step1 step2 step3
+         | step1 step2 step3 step4
+         | step1 step2 step3 step4 step5
+         | step1 step2 step3 step4 step5 step6
+         | step1 step2 step3 step4 step5 step6 step7
+         | step1 step2 step3 step4 step5 step6 step7 step8
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20
+
+text_line ::= text_char+
+text_char ::= [^\n]
+
+answer ::= digit+ ("." digit+)?
+digit ::= [0-9]

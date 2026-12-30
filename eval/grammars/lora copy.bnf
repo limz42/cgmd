@@ -1,0 +1,77 @@
+root ::= causal_graph "\n\n" reasoning
+
+causal_graph ::= "Causal Graph:\n" causal_item+
+causal_item ::= "[Causes]: " var_list "  [Effect]: " var "\n"
+var_list ::= var (", " var)*
+
+var ::= letter_or_digit+
+letter_or_digit ::= [a-zA-Z0-9] | " "
+
+reasoning ::= "Reasoning:\n```\n" steps30 "\nFinal Answer: " number "\n```"
+
+step1 ::= "Step 1: " var "\nReasoning: " text_line
+step2 ::= "\n\nStep 2: " var "\nReasoning: " text_line
+step3 ::= "\n\nStep 3: " var "\nReasoning: " text_line
+step4 ::= "\n\nStep 4: " var "\nReasoning: " text_line
+step5 ::= "\n\nStep 5: " var "\nReasoning: " text_line
+step6 ::= "\n\nStep 6: " var "\nReasoning: " text_line
+step7 ::= "\n\nStep 7: " var "\nReasoning: " text_line
+step8 ::= "\n\nStep 8: " var "\nReasoning: " text_line
+step9 ::= "\n\nStep 9: " var "\nReasoning: " text_line
+step10 ::= "\n\nStep 10: " var "\nReasoning: " text_line
+step11 ::= "\n\nStep 11: " var "\nReasoning: " text_line
+step12 ::= "\n\nStep 12: " var "\nReasoning: " text_line
+step13 ::= "\n\nStep 13: " var "\nReasoning: " text_line
+step14 ::= "\n\nStep 14: " var "\nReasoning: " text_line
+step15 ::= "\n\nStep 15: " var "\nReasoning: " text_line
+step16 ::= "\n\nStep 16: " var "\nReasoning: " text_line
+step17 ::= "\n\nStep 17: " var "\nReasoning: " text_line
+step18 ::= "\n\nStep 18: " var "\nReasoning: " text_line
+step19 ::= "\n\nStep 19: " var "\nReasoning: " text_line
+step20 ::= "\n\nStep 20: " var "\nReasoning: " text_line
+step21 ::= "\n\nStep 21: " var "\nReasoning: " text_line
+step22 ::= "\n\nStep 22: " var "\nReasoning: " text_line
+step23 ::= "\n\nStep 23: " var "\nReasoning: " text_line
+step24 ::= "\n\nStep 24: " var "\nReasoning: " text_line
+step25 ::= "\n\nStep 25: " var "\nReasoning: " text_line
+step26 ::= "\n\nStep 26: " var "\nReasoning: " text_line
+step27 ::= "\n\nStep 27: " var "\nReasoning: " text_line
+step28 ::= "\n\nStep 28: " var "\nReasoning: " text_line
+step29 ::= "\n\nStep 29: " var "\nReasoning: " text_line
+step30 ::= "\n\nStep 30: " var "\nReasoning: " text_line
+
+steps30 ::= step1
+         | step1 step2
+         | step1 step2 step3
+         | step1 step2 step3 step4
+         | step1 step2 step3 step4 step5
+         | step1 step2 step3 step4 step5 step6
+         | step1 step2 step3 step4 step5 step6 step7
+         | step1 step2 step3 step4 step5 step6 step7 step8
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23 step24
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23 step24 step25
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23 step24 step25 step26
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23 step24 step25 step26 step27
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23 step24 step25 step26 step27 step28
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23 step24 step25 step26 step27 step28 step29
+         | step1 step2 step3 step4 step5 step6 step7 step8 step9 step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23 step24 step25 step26 step27 step28 step29 step30
+
+text_line ::= text_char+
+text_char ::= [^\n]
+
+number ::= [0-9]+ ("." [0-9]+)?

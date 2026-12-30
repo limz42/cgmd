@@ -1,0 +1,27 @@
+# Reasoning Generation Prompt
+
+This prompt is used to generate step-by-step reasoning for different datasets.
+
+## SQA Dataset
+Provide your step-by-step reasoning to the question first, and then print "Final Answer: x" where x is "yes" or "no", at the end of your response.
+
+## CSQA Dataset
+Provide your step-by-step reasoning to the question first, and then print "Final Answer: (x)" where x is A, B, C, D or E, at the end of your response.
+
+## ARC Dataset
+Provide your step-by-step reasoning to the question first, and then print "Final Answer: (x)" where x is A, B, C or D, at the end of your response.
+
+## GSM8K Dataset
+Provide your step-by-step reasoning to the question first, and then print "Final Answer: [ANS]" where [ANS] is the final answer, at the end of your response.
+
+## MATH Dataset
+Provide your step-by-step reasoning to the question first, and then print "Final Answer: $\boxed{[ANS]}$" where [ANS] is the final answer, at the end of your response.
+
+## TabMWP Dataset
+Provide your step-by-step reasoning to the question first, and then print "Final Answer: [ANS]" where [ANS] is the final answer, at the end of your response.
+
+## ANLI Dataset
+Provide your step-by-step reasoning to the question first, and then print "Final Answer: (x)" where x is A, B, or C, at the end of your response.
+
+## Date Dataset
+Provide your step-by-step reasoning to the question first, and then print "Final Answer: (x)" where x is A, B, C, D, E or F, at the end of your response.

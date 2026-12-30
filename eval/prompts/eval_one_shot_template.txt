@@ -1,0 +1,15 @@
+# Instruct
+Provide your step-by-step reasoning to the question first, and then print "Final Answer: [ANS]" where [ANS] is the final answer, at the end of your response.
+
+# Example
+
+## Question:
+{f_question}
+
+## Reasoning:
+{f_forward_reasoning}
+
+Final Answer: {f_answer}
+
+# Question
+{question}

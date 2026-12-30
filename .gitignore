@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Environments
+.venv/
+.venv-*/
+venv/
+env/
+
+# Runtime outputs (generated data, checkpoints, logs, results)
+logs/
+*.log
+results/
+workspace/
+outputs/
+train/adapters/
+train/logs/
+eval/results/
+data-generate/data/
+data-generate/fusion/data/
+**/__pycache__/
+
+# Local / editor / OS
+.DS_Store
+.idea/
+.vscode/
+.trae/
+*.swp
+*.tmp

@@ -1,0 +1,64 @@
+# 全局配置文件
+# 包含所有测试场景共享的全局设置
+
+# 要运行的测试场景列表（为空时运行所有场景）
+# 示例: ["gemma_lora_eval_gsm8k", "gemma_lora_reasoning_gsm8k"]
+# 注释掉或留空表示运行所有场景
+test_scenarios_to_run: [
+                        # "gemma_lora_eval_anli","gemma_lora_reasoning_anli",
+                        # "gemma_lora_eval_arc", "gemma_lora_reasoning_arc",
+                        # "gemma_lora_eval_csqa", "gemma_lora_reasoning_csqa",
+                        # "gemma_lora_eval_date", "gemma_lora_reasoning_date",
+                        # "gemma_lora_eval_gsm8k", "gemma_lora_reasoning_gsm8k",
+                        # "gemma_lora_eval_math", "gemma_lora_reasoning_math",
+                        # "gemma_lora_eval_sqa", "gemma_lora_reasoning_sqa",
+                        "gemma_lora_eval_tabmwp", "gemma_lora_reasoning_tabmwp",
+                        # "mistral_lora_eval_anli","mistral_lora_reasoning_anli",
+                        # "mistral_lora_eval_arc", "mistral_lora_reasoning_arc",
+                        # "mistral_lora_eval_csqa", "mistral_lora_reasoning_csqa",
+                        # "mistral_lora_eval_date", "mistral_lora_reasoning_date",
+                        # "mistral_lora_eval_gsm8k", "mistral_lora_reasoning_gsm8k",
+                        # "mistral_lora_eval_math", "mistral_lora_reasoning_math",
+                        # "mistral_lora_eval_sqa", "mistral_lora_reasoning_sqa",
+                        # "mistral_lora_eval_tabmwp", "mistral_lora_reasoning_tabmwp",
+                        ]
+
+# test_scenarios_to_run: [
+#                         # "mistral_lora_eval_anli","mistral_lora_reasoning_anli",
+#                         "mistral_lora_eval_arc", "mistral_lora_reasoning_arc",
+#                         "mistral_lora_eval_csqa", "mistral_lora_reasoning_csqa",
+#                         "mistral_lora_eval_date", "mistral_lora_reasoning_date",
+#                         # "mistral_lora_eval_gsm8k", "mistral_lora_reasoning_gsm8k",
+#                         "mistral_lora_eval_math", "mistral_lora_reasoning_math",
+#                         # "mistral_lora_eval_sqa", "mistral_lora_reasoning_sqa",
+#                         ]
+
+# 模型基础路径（所有模型的父目录）
+model_base_path: "/workspace/models"
+
+# 默认数据集（场景中未指定时使用）
+default_datasets: ["GSM8K_test.json"]
+
+# 批处理大小
+batch_size: 64
+
+# 样本数量上限（为空或0表示不限制，用于快速测试）
+max_samples: 1500
+
+# 是否在测试完成后生成对比报告
+generate_comparison_report: true
+
+# vLLM推理参数（可被场景覆盖）
+vllm:
+  temperature: 0.0
+  max_tokens: 2048
+  top_p: 1.0
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.5
+  max_model_len: 3000
+
+# 失败重试配置
+retry:
+  enabled: true
+  wait_minutes: 20
+  max_attempts: 3

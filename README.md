@@ -2,12 +2,6 @@
 
 基于因果图（DAG）的推理蒸馏实现：从教师模型生成 DAG 与推理数据，经验证/融合构建训练数据，用 LoRA 微调学生模型，并支持 DMASW（依赖缺失感知稀疏加权）续训与多条件评测。
 
-本仓库是整理后的**代码与原始数据快照**：
-
-- 仅包含实现源码、配置、提示词模板/语法文本与说明文件；
-- 仅包含各数据集最原始的 train / test 划分，**不包含**任何图生成、融合、自蒸馏等增强数据，也**不包含**任何实验评测结果、模型适配器、检查点或生成中间产物；
-- 代码中的模型/数据路径为通用占位路径，可通过配置文件或命令行参数覆盖。
-
 ## 目录结构
 
 ```text
@@ -48,18 +42,6 @@
 | SQA | 1678 | 229 |
 | TabMWP | 15416 | 7686 |
 
-- `data/train/<DS>.json`：仅保留原始字段 `question`、`gold_answer`；
-- `data/test/<DS>_test.json`：保留官方测试划分的全部原始字段（如 `question`、`gold_answer`、`gold_explanation`、`level`、`type`）。
-
-代码中的配置默认从子项目内读取数据，如需直接运行，可先复制到对应位置：
-
-```bash
-mkdir -p train/data/input eval/data
-cp data/train/*.json train/data/input/
-cp data/test/*_test.json eval/data/
-```
-
-详见 `data/README.md`。部分配置（如 `GSM8K_smoke`、`GSM8K_fused` 等）对应运行期派生数据，未随本仓库提供，需按流水线重新生成或调整配置。
 
 ## 环境
 
@@ -80,7 +62,6 @@ uv pip install --python .venv-train/bin/python -e ".[train]"
 
 依赖声明见 `pyproject.toml`（`[project.dependencies]` 与 `[project.optional-dependencies]` 的 `infer` / `train`）。如需 flash-attn，可在匹配的 CUDA 工具链下执行 `bash train/install_flash_attn.sh`。若使用较新的消费级 GPU（如 RTX 50 系列），需安装对应 CUDA 版本（如 cu128）的 PyTorch/vLLM wheel。
 
-模型路径默认通过配置/命令行指定（如 `--model-path`、`--model-base-path`），本仓库不包含模型权重。
 
 ## 使用方式
 
@@ -133,16 +114,14 @@ cd eval && ../.venv-infer/bin/python src/evaluate.py \
 
 ## 主要流程
 
-| 阶段 | 作用 | 主要产物（运行期生成，不随仓库提供） |
+| 阶段 | 作用 | 主要产物 |
 |---|---|---|
-| `data_generate` | 多教师模型生成候选 DAG 与推理并验证 | 候选图、正/负样本数据 |
-| `fusion` | 融合多教师 DAG 与推理 | `fused_dag` / `fused_dag_reasoning` |
-| `refine` | 可选错误感知修订 | 修订后数据 |
+| `data_generate` | 多教师模型生成候选 DAG 与推理并验证 | 候选图 |
+| `fusion` | 融合多教师 DAG 与推理 | 融合图 |
 | `train` | 构建多任务/多损失训练数据并 LoRA 微调 | `train/adapters/.../final` |
 | `dmasw` | 学生采样图 → 判别模型检测缺失因果对 → 初始化自 stage-1 做稀疏加权续训 | `dmasw/final` |
 | `eval` | LoRA 联合生成 DAG+推理并按数据集评测 | 评测结果 |
 
-提示词模板位于 `data-generate/prompts/`、`train/prompts/`、`eval/prompts/`；语法约束位于 `eval/grammars/`；配置位于 `configs/` 与各子项目的 `config/` / `configs/`。
 
 ## 注意事项
 
